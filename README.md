@@ -8,16 +8,36 @@
 
 <br>
 
-[![Status](https://img.shields.io/badge/status-Phase%203%20complete-35d7ff?style=for-the-badge)](./context.md)
-[![Stack](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20Vanilla%20JS-4f8cff?style=for-the-badge)](./README.md)
-[![Timing](https://img.shields.io/badge/timing-PerformanceAPI-8a7dff?style=for-the-badge)](./js/timing.js)
-[![Storage](https://img.shields.io/badge/storage-LocalStorage-35d7ff?style=for-the-badge)](./js/storage.js)
+[![Status](https://img.shields.io/badge/status-Phase%204%20UI%20redesign-2f7cff?style=for-the-badge)](./context.md)
+[![Stack](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20Vanilla%20JS-2f7cff?style=for-the-badge)](./README.md)
+[![Timing](https://img.shields.io/badge/timing-Performance%20API-ffe500?style=for-the-badge)](./js/timing.js)
+[![Storage](https://img.shields.io/badge/storage-LocalStorage-2f7cff?style=for-the-badge)](./js/storage.js)
+[![Threshold](https://img.shields.io/badge/threshold-70%25-ffe500?style=for-the-badge)](./js/authentication.js)
+[![Runtime](https://img.shields.io/badge/runtime-browser%20only-ffe500?style=for-the-badge)](./index.html)
 
 <br>
 
-<img src="assets/readme/hero.png" alt="CadenceLock hero banner placeholder" width="900">
+<p align="center">
+  <img src="https://img.shields.io/badge/PRODUCT%20SIGNAL-biometric%20rhythm-2f7cff?style=for-the-badge" alt="Product signal: biometric rhythm">
+</p>
 
-<sub>**Hero image placeholder** — `assets/readme/hero.png` is not included yet. Replace with a branded product banner before publication.</sub>
+<table>
+  <tr>
+    <td align="center">
+      <strong>CADENCELOCK / BIOMETRIC RHYTHM CONSOLE</strong><br><br>
+      <img src="https://img.shields.io/badge/engine-armed-2f7cff?style=for-the-badge" alt="Engine armed">
+      <img src="https://img.shields.io/badge/profile-local-2f7cff?style=for-the-badge" alt="Profile stored locally">
+      <img src="https://img.shields.io/badge/gate-70%25-ffe500?style=for-the-badge" alt="Seventy percent gate">
+      <br><br>
+      <code>ENROLL&nbsp;&nbsp;[■■■■■■■■■■■■■■■■■■■■] 3/3</code><br>
+      <code>CAPTURE [■■■■■■■■■■■■□□□□□□□□] live intervals</code><br>
+      <code>VERIFY&nbsp;&nbsp;[■■■■■■■■■■■■■■■□□□□] 70% gate</code><br><br>
+      <sub>Documentation graphic — not a captured screenshot.</sub>
+    </td>
+  </tr>
+</table>
+
+<sub>**Hero image placeholder** — `assets/readme/hero.png` is not included yet. Replace this documentation graphic with a branded product banner before publication.</sub>
 
 <br>
 
@@ -25,26 +45,59 @@
 
 ---
 
-<div align="center">
+<p align="center">
+  <img src="https://img.shields.io/badge/01%20WHY%20CADENCELOCK-2f7cff?style=for-the-badge" alt="Why CadenceLock">
+</p>
 
 ## WHY CADENCELOCK
 
-</div>
-
 <table>
   <tr>
-    <td width="33%" align="center"><strong>Passphrase + Rhythm</strong><br><br>Access requires the correct passphrase <em>and</em> a matching typing cadence. The passphrase alone never unlocks the app.</td>
-    <td width="33%" align="center"><strong>Real Keystroke Timing</strong><br><br>High-resolution <code>performance.now()</code> timing captures the pauses between printable key presses.</td>
-    <td width="33%" align="center"><strong>Deterministic Scoring</strong><br><br>A transparent interval-by-interval formula produces an explainable similarity percentage.</td>
+    <td width="33%" align="center">
+      <img src="https://img.shields.io/badge/01-passphrase%20%2B%20rhythm-2f7cff?style=flat-square" alt="Passphrase plus rhythm"><br><br>
+      <strong>Passphrase + Rhythm</strong><br><br>
+      Access requires the correct passphrase <em>and</em> a matching typing cadence. The passphrase alone never unlocks the app.
+    </td>
+    <td width="33%" align="center">
+      <img src="https://img.shields.io/badge/02-real%20timing-2f7cff?style=flat-square" alt="Real keystroke timing"><br><br>
+      <strong>Real Keystroke Timing</strong><br><br>
+      High-resolution <code>performance.now()</code> timing captures the pauses between printable key presses.
+    </td>
+    <td width="33%" align="center">
+      <img src="https://img.shields.io/badge/03-deterministic%20score-ffe500?style=flat-square" alt="Deterministic scoring"><br><br>
+      <strong>Deterministic Scoring</strong><br><br>
+      A transparent interval-by-interval formula produces an explainable similarity percentage.
+    </td>
   </tr>
   <tr>
-    <td width="33%" align="center"><strong>Three-Attempt Enrollment</strong><br><br>The profile is created from three valid typing samples, averaged position by position.</td>
-    <td width="33%" align="center"><strong>Adjustable Tolerance</strong><br><br>The slider controls how much timing deviation is allowed per interval; the unlock threshold stays fixed at 70%.</td>
-    <td width="33%" align="center"><strong>Visual Comparison</strong><br><br>Expected and actual cadence bars make each interval match or mismatch easy to understand.</td>
+    <td width="33%" align="center">
+      <img src="https://img.shields.io/badge/04-three%20attempt%20enrollment-2f7cff?style=flat-square" alt="Three attempt enrollment"><br><br>
+      <strong>Three-Attempt Enrollment</strong><br><br>
+      The profile is created from three valid typing samples, averaged position by position.
+    </td>
+    <td width="33%" align="center">
+      <img src="https://img.shields.io/badge/05-tolerance%20control-2f7cff?style=flat-square" alt="Tolerance control"><br><br>
+      <strong>Adjustable Tolerance</strong><br><br>
+      The slider controls how much timing deviation is allowed per interval; the unlock threshold stays fixed at 70%.
+    </td>
+    <td width="33%" align="center">
+      <img src="https://img.shields.io/badge/06-visual%20comparison-ffe500?style=flat-square" alt="Visual comparison"><br><br>
+      <strong>Visual Comparison</strong><br><br>
+      Expected and actual cadence bars make each interval match or mismatch easy to understand.
+    </td>
   </tr>
 </table>
 
 ---
+
+<p align="center">
+  <img src="https://img.shields.io/badge/02%20WORKFLOWS-2f7cff?style=for-the-badge" alt="Workflows">
+  <img src="https://img.shields.io/badge/enrollment-2f7cff?style=flat-square" alt="Enrollment color">
+  <img src="https://img.shields.io/badge/authentication-2f7cff?style=flat-square" alt="Authentication color">
+  <img src="https://img.shields.io/badge/decision-ffe500?style=flat-square" alt="Decision color">
+  <img src="https://img.shields.io/badge/success-ffe500?style=flat-square" alt="Success color">
+  <img src="https://img.shields.io/badge/denied-ff2f3a?style=flat-square" alt="Denied color">
+</p>
 
 ## HOW IT WORKS
 
@@ -52,62 +105,86 @@
 
 ```mermaid
 flowchart TD
-    START([START]) --> OPEN[Open CadenceLock]
-    OPEN --> PROFILE{Enrolled profile exists?}
+    classDef startNode fill:#18212c,stroke:#2f7cff,color:#e8eef3,stroke-width:1.5px;
+    classDef enrollNode fill:#0b2d3a,stroke:#2f7cff,color:#e8eef3,stroke-width:1.5px;
+    classDef authNode fill:#12213c,stroke:#2f7cff,color:#e8eef3,stroke-width:1.5px;
+    classDef decisionNode fill:#111318,stroke:#ffe500,color:#ffffff,stroke-width:1.5px;
+    classDef successNode fill:#1c1905,stroke:#ffe500,color:#f4f4f0,stroke-width:2px;
+    classDef failNode fill:#351a20,stroke:#ff2f3a,color:#f4f4f0,stroke-width:2px;
+    classDef storageNode fill:#1a2633,stroke:#a9b7c5,color:#e8eef3,stroke-width:1.5px;
 
-    PROFILE -->|NO| SET[Choose a passphrase]
-    SET --> TYPE3[Type it three times]
-    TYPE3 --> CAPTURE1[Capture timing between keys]
-    CAPTURE1 --> AVG[Calculate average typing rhythm]
-    AVG --> SAVE[(Save profile in browser LocalStorage)]
-    SAVE --> AUTH[Enter authentication mode]
-
+    START([START]):::startNode --> OPEN[Open CadenceLock]:::startNode
+    OPEN --> PROFILE{Enrolled profile exists?}:::decisionNode
+    PROFILE -->|NO| SET[Choose a passphrase]:::enrollNode
+    SET --> TYPE3[Type it three times]:::enrollNode
+    TYPE3 --> CAPTURE1[Capture timing between keys]:::enrollNode
+    CAPTURE1 --> AVG[Calculate average typing rhythm]:::enrollNode
+    AVG --> SAVE[(Save profile in browser LocalStorage)]:::storageNode
+    SAVE --> AUTH[Enter authentication mode]:::authNode
     PROFILE -->|YES| AUTH
-    AUTH --> ENTER[Type saved passphrase]
-    ENTER --> CAPTURE2[Capture current keystroke timing]
-    CAPTURE2 --> COMPARE[Compare current rhythm with saved rhythm]
-    COMPARE --> SCORE[Calculate similarity percentage]
-    SCORE --> CHECK{"Correct passphrase AND score >= 70%?"}
-
-    CHECK -->|YES| UNLOCK([UNLOCKED])
-    CHECK -->|NO| DENY([ACCESS DENIED])
+    AUTH --> ENTER[Type saved passphrase]:::authNode
+    ENTER --> CAPTURE2[Capture current keystroke timing]:::authNode
+    CAPTURE2 --> COMPARE[Compare current rhythm with saved rhythm]:::authNode
+    COMPARE --> SCORE[Calculate similarity percentage]:::authNode
+    SCORE --> CHECK{"Correct passphrase AND score >= 70%?"}:::decisionNode
+    CHECK -->|YES| UNLOCK([UNLOCKED]):::successNode
+    CHECK -->|NO| DENY([ACCESS DENIED]):::failNode
 ```
 
 ### Diagram B — Enrollment Explained
 
 ```mermaid
 flowchart TD
-    A[User chooses passphrase] --> B[Type passphrase — Attempt 1]
-    B --> C{Attempt valid?}
-    C -->|NO| C1[Show clear error] --> B
-    C -->|YES| D[Type passphrase — Attempt 2]
-    D --> E{Attempt valid?}
-    E -->|NO| E1[Show clear error] --> D
-    E -->|YES| F[Type passphrase — Attempt 3]
-    F --> G{Attempt valid?}
-    G -->|NO| G1[Show clear error] --> F
-    G -->|YES| H[Collect three valid timing samples]
-    H --> I[Calculate average interval at each position]
-    I --> J[Generate rhythm profile]
-    J --> K[(Save to LocalStorage)]
-    K --> L([Enrollment successful])
+    classDef enrollNode fill:#0b2d3a,stroke:#2f7cff,color:#e8eef3,stroke-width:1.5px;
+    classDef decisionNode fill:#111318,stroke:#ffe500,color:#ffffff,stroke-width:1.5px;
+    classDef successNode fill:#1c1905,stroke:#ffe500,color:#f4f4f0,stroke-width:2px;
+    classDef failNode fill:#351a20,stroke:#ff2f3a,color:#f4f4f0,stroke-width:2px;
+    classDef storageNode fill:#1a2633,stroke:#a9b7c5,color:#e8eef3,stroke-width:1.5px;
+
+    A[User chooses passphrase]:::enrollNode --> B[Type passphrase - Attempt 1]:::enrollNode
+    B --> C{Attempt valid?}:::decisionNode
+    C -->|NO| C1[Show clear error]:::failNode
+    C1 --> B
+    C -->|YES| D[Type passphrase - Attempt 2]:::enrollNode
+    D --> E{Attempt valid?}:::decisionNode
+    E -->|NO| E1[Show clear error]:::failNode
+    E1 --> D
+    E -->|YES| F[Type passphrase - Attempt 3]:::enrollNode
+    F --> G{Attempt valid?}:::decisionNode
+    G -->|NO| G1[Show clear error]:::failNode
+    G1 --> F
+    G -->|YES| H[Collect three valid timing samples]:::enrollNode
+    H --> I[Calculate average interval at each position]:::enrollNode
+    I --> J[Generate rhythm profile]:::enrollNode
+    J --> K[(Save to LocalStorage)]:::storageNode
+    K --> L([Enrollment successful]):::successNode
 ```
 
 ### Diagram C — Authentication Explained
 
 ```mermaid
 flowchart TD
-    A[User enters passphrase] --> B{Is it the correct passphrase?}
-    B -->|NO| DENY([ACCESS DENIED])
-    B -->|YES| C[Capture timing intervals]
-    C --> D[Compare with enrolled rhythm profile]
-    D --> E[Calculate similarity score]
-    E --> F{"Is score >= 70%?"}
-    F -->|YES| UNLOCK([UNLOCKED])
-    F -->|NO| DENY2([ACCESS DENIED])
+    classDef authNode fill:#12213c,stroke:#2f7cff,color:#e8eef3,stroke-width:1.5px;
+    classDef decisionNode fill:#111318,stroke:#ffe500,color:#ffffff,stroke-width:1.5px;
+    classDef successNode fill:#1c1905,stroke:#ffe500,color:#f4f4f0,stroke-width:2px;
+    classDef failNode fill:#351a20,stroke:#ff2f3a,color:#f4f4f0,stroke-width:2px;
+    classDef scoreNode fill:#111318,stroke:#ffe500,color:#ffffff,stroke-width:1.5px;
+
+    A[User enters passphrase]:::authNode --> B{Is it the correct passphrase?}:::decisionNode
+    B -->|NO| DENY([ACCESS DENIED]):::failNode
+    B -->|YES| C[Capture timing intervals]:::authNode
+    C --> D[Compare with enrolled rhythm profile]:::authNode
+    D --> E[Calculate similarity score]:::scoreNode
+    E --> F{"Is score >= 70%?"}:::decisionNode
+    F -->|YES| UNLOCK([UNLOCKED]):::successNode
+    F -->|NO| DENY2([ACCESS DENIED]):::failNode
 ```
 
 ---
+
+<p align="center">
+  <img src="https://img.shields.io/badge/03%20CONCEPT-keystroke%20dynamics-ffe500?style=for-the-badge" alt="Keystroke dynamics concept">
+</p>
 
 ## WHAT IS KEYSTROKE AUTHENTICATION?
 
@@ -131,6 +208,10 @@ CadenceLock measures those tiny pauses and turns them into a rhythm profile. Whe
 | `L → O` | 250 ms | 240 ms |
 
 ---
+
+<p align="center">
+  <img src="https://img.shields.io/badge/04%20ANALYTICS-interval%20score-ffe500?style=for-the-badge" alt="Scoring analytics">
+</p>
 
 ## SCORING ALGORITHM
 
@@ -158,25 +239,41 @@ Score = max(0, 1 - 100 / 100) * 100
 Score = 0%
 ```
 
+| Tolerance | Allowed absolute deviation | Result for 300 ms actual vs 200 ms expected |
+|---|---:|---|
+| `50%` / `0.50` | `200 * 0.50 = 100 ms` | `0%`: the 100 ms deviation consumes the full allowance |
+| `30%` / `0.30` | `200 * 0.30 = 60 ms` | `0%`: the 100 ms deviation exceeds the allowance |
+
 The **final similarity percentage** is the average of all individual interval scores.
 
 The **tolerance slider** controls how much timing deviation is allowed for each interval. It is **not** the final acceptance threshold. The acceptance threshold is fixed at **70%**.
 
 ---
 
+<p align="center">
+  <img src="https://img.shields.io/badge/05%20ARCHITECTURE-local%20modules-2f7cff?style=for-the-badge" alt="Architecture">
+</p>
+
 ## SYSTEM ARCHITECTURE
 
 ```mermaid
 flowchart TD
-    USER[USER] --> UI[HTML / CSS INTERFACE<br/>index.html + css/style.css]
-    UI --> APP[VANILLA JAVASCRIPT APPLICATION<br/>js/app.js]
+    classDef uiNode fill:#18212c,stroke:#2f7cff,color:#e8eef3,stroke-width:1.5px;
+    classDef appNode fill:#12213c,stroke:#2f7cff,color:#e8eef3,stroke-width:1.5px;
+    classDef engineNode fill:#0b2d3a,stroke:#2f7cff,color:#e8eef3,stroke-width:1.5px;
+    classDef scoreNode fill:#111318,stroke:#ffe500,color:#ffffff,stroke-width:1.5px;
+    classDef storageNode fill:#1a2633,stroke:#a9b7c5,color:#e8eef3,stroke-width:1.5px;
 
-    APP --> TIMING[Timing Engine<br/>js/timing.js<br/>performance.now capture, paste blocking, backspace sync]
-    APP --> ENROLL[Enrollment Engine<br/>js/enrollment.js<br/>3 attempts, validation, averaged profile]
-    APP --> AUTH[Authentication Engine<br/>js/app.js<br/>passphrase gate, decision, UI state]
-    APP --> SCORE[Scoring Logic<br/>js/authentication.js<br/>intervalScore + scoreRhythm]
+    USER[USER]:::uiNode --> LANDING[LANDING PAGE<br/>index.html + css/landing.css]:::uiNode
+    LANDING --> UI[APP CONSOLE<br/>app.html + css/style.css]:::uiNode
+    UI --> APP[VANILLA JAVASCRIPT APPLICATION<br/>js/app.js]:::appNode
 
-    ENROLL --> STORE[(LOCAL STORAGE<br/>js/storage.js<br/>profile + last 5 attempts)]
+    APP --> TIMING[Timing Engine<br/>js/timing.js<br/>performance.now capture, paste blocking, backspace sync]:::engineNode
+    APP --> ENROLL[Enrollment Engine<br/>js/enrollment.js<br/>3 attempts, validation, averaged profile]:::engineNode
+    APP --> AUTH[Authentication Engine<br/>js/app.js<br/>passphrase gate, decision, UI state]:::appNode
+    APP --> SCORE[Scoring Logic<br/>js/authentication.js<br/>intervalScore + scoreRhythm]:::scoreNode
+
+    ENROLL --> STORE[(LOCAL STORAGE<br/>js/storage.js<br/>profile + last 5 attempts)]:::storageNode
     AUTH --> STORE
     SCORE --> AUTH
     TIMING --> ENROLL
@@ -187,64 +284,95 @@ No backend, database, framework, or external library is used.
 
 ---
 
+<p align="center">
+  <img src="https://img.shields.io/badge/06%20STACK-coordinated%20palette-2f7cff?style=for-the-badge" alt="Technology stack">
+</p>
+
 ## TECHNOLOGY STACK
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Performance API](https://img.shields.io/badge/Performance%20API-35d7ff?style=for-the-badge)
-![LocalStorage](https://img.shields.io/badge/LocalStorage-4f8cff?style=for-the-badge)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-2f7cff?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-2f7cff?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ffe500?style=for-the-badge&logo=javascript&logoColor=white)
+![Performance API](https://img.shields.io/badge/Performance%20API-2f7cff?style=for-the-badge)
+![LocalStorage](https://img.shields.io/badge/LocalStorage-2f7cff?style=for-the-badge)
+![Git](https://img.shields.io/badge/Git-ffe500?style=for-the-badge&logo=git&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-0b1014?style=for-the-badge&logo=vercel&logoColor=white)
 
 > Vercel badge is included as a deployment option only. No confirmed deployment URL exists in the repository documentation yet.
 
 ---
 
+<p align="center">
+  <img src="https://img.shields.io/badge/07%20PRODUCT%20FEATURES-demo%20ready-2f7cff?style=for-the-badge" alt="Product features">
+</p>
+
 ## FEATURES
 
 <table>
   <tr>
-    <td><strong>Three-attempt enrollment</strong><br>Builds a profile only after three valid passphrase attempts.</td>
-    <td><strong>Custom passphrase</strong><br>Users choose the passphrase used for enrollment and authentication.</td>
-    <td><strong>High-resolution timing</strong><br>Uses <code>performance.now()</code> for precise inter-key intervals.</td>
-  </tr>
-  <tr>
-    <td><strong>Backspace handling</strong><br>Timing state stays synchronized when characters are removed.</td>
-    <td><strong>Held-key repeat prevention</strong><br><code>event.repeat</code> events are ignored.</td>
-    <td><strong>Paste prevention</strong><br>Clipboard and drop insertions are blocked.</td>
-  </tr>
-  <tr>
-    <td><strong>Rhythm similarity scoring</strong><br>Deterministic interval-by-interval scoring.</td>
-    <td><strong>Adjustable tolerance</strong><br>Slider from 5% to 100%, default 30%.</td>
-    <td><strong>Cadence visualization</strong><br>Expected vs actual bars with per-interval scores.</td>
-  </tr>
-  <tr>
-    <td><strong>Unlock / denial feedback</strong><br>Clear passphrase, similarity, threshold, tolerance, and decision output.</td>
-    <td><strong>Last-five attempt history</strong><br>Recent authentication attempts persist in LocalStorage.</td>
-    <td><strong>Browser profile persistence</strong><br>Profile is stored locally and reloaded on return.</td>
+    <td width="33%" align="center">
+      <img src="https://img.shields.io/badge/BIOMETRIC%20ENROLLMENT-2f7cff?style=for-the-badge" alt="Biometric enrollment"><br><br>
+      <strong>Three-attempt enrollment</strong><br>Builds a profile only after three valid passphrase attempts.<br><br>
+      <strong>Custom passphrase</strong><br>Users choose the passphrase used for enrollment and authentication.<br><br>
+      <strong>High-resolution timing</strong><br>Uses <code>performance.now()</code> for precise inter-key intervals.<br><br>
+      <strong>Backspace handling</strong><br>Timing state stays synchronized when characters are removed.<br><br>
+      <strong>Held-key repeat prevention</strong><br><code>event.repeat</code> events are ignored.<br><br>
+      <strong>Paste prevention</strong><br>Clipboard and drop insertions are blocked.
+    </td>
+    <td width="33%" align="center">
+      <img src="https://img.shields.io/badge/RHYTHM%20AUTHENTICATION-2f7cff?style=for-the-badge" alt="Rhythm authentication"><br><br>
+      <strong>Rhythm similarity scoring</strong><br>Deterministic interval-by-interval scoring.<br><br>
+      <strong>Adjustable tolerance</strong><br>Slider from 5% to 100%, default 30%.<br><br>
+      <strong>Unlock / denial feedback</strong><br>Clear passphrase, similarity, threshold, tolerance, and decision output.<br><br>
+      <strong>Browser profile persistence</strong><br>Profile is stored locally and reloaded on return.<br><br>
+      <strong>Passphrase-first decision</strong><br>A wrong passphrase is denied before rhythm scoring is used to unlock.
+    </td>
+    <td width="33%" align="center">
+      <img src="https://img.shields.io/badge/LIVE%20ANALYTICS-ffe500?style=for-the-badge" alt="Live analytics"><br><br>
+      <strong>Cadence visualization</strong><br>Expected vs actual bars with per-interval scores.<br><br>
+      <strong>Interval-level comparison</strong><br>Each enrolled interval is compared with the current attempt.<br><br>
+      <strong>Similarity feedback</strong><br>The decision panel shows the score, tolerance, threshold, and outcome.<br><br>
+      <strong>Last-five attempt history</strong><br>Recent authentication attempts persist in LocalStorage.
+    </td>
   </tr>
 </table>
 
 ---
 
+<p align="center">
+  <img src="https://img.shields.io/badge/08%20UI%20EVIDENCE-gallery%20pending-ff2f3a?style=for-the-badge" alt="UI evidence gallery">
+</p>
+
 ## VISUAL GALLERY & DEMO
 
 > **Screenshot status:** The image paths below are reserved for documentation. The `assets/readme/` folder exists, but the screenshot files are not included yet. Capture the named screenshots from the running app and replace the placeholders.
 
-| View | Placeholder |
-|---|---|
-| Dashboard | <img src="assets/readme/dashboard.png" alt="Dashboard screenshot placeholder" width="420"><br><sub>`assets/readme/dashboard.png` — capture the main Enrollment dashboard.</sub> |
-| Enrollment | <img src="assets/readme/enrollment.png" alt="Enrollment screenshot placeholder" width="420"><br><sub>`assets/readme/enrollment.png` — capture passphrase setup and 3-step progress.</sub> |
-| Unlocked | <img src="assets/readme/unlocked.png" alt="Unlocked screenshot placeholder" width="420"><br><sub>`assets/readme/unlocked.png` — capture a successful UNLOCKED decision.</sub> |
-| Access denied | <img src="assets/readme/access-denied.png" alt="Access denied screenshot placeholder" width="420"><br><sub>`assets/readme/access-denied.png` — capture an ACCESS DENIED decision.</sub> |
-| Cadence comparison | <img src="assets/readme/cadence-comparison.png" alt="Cadence comparison screenshot placeholder" width="420"><br><sub>`assets/readme/cadence-comparison.png` — capture expected vs actual interval bars after authentication.</sub> |
+| View | Placeholder | Planned capture |
+|---|---|---|
+| Dashboard | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Dashboard screenshot pending"> | `assets/readme/dashboard.png` — capture the main Enrollment dashboard. |
+| Enrollment | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Enrollment screenshot pending"> | `assets/readme/enrollment.png` — capture passphrase setup and 3-step progress. |
+| Unlocked | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Unlocked screenshot pending"> | `assets/readme/unlocked.png` — capture a successful UNLOCKED decision. |
+| Access denied | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Access denied screenshot pending"> | `assets/readme/access-denied.png` — capture an ACCESS DENIED decision. |
+| Cadence comparison | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Cadence comparison screenshot pending"> | `assets/readme/cadence-comparison.png` — capture expected vs actual interval bars after authentication. |
+
+> **Animation status:** GitHub does not support arbitrary CSS or JavaScript animation in README files. No animated GIF is embedded because no real screen recordings are available. The paths below are reserved for genuine app captures only.
+
+| Animation | Status | Planned recording |
+|---|---|---|
+| Hero animation | <img src="https://img.shields.io/badge/recording-needed-ffe500?style=flat-square" alt="Hero GIF needed"> | `assets/readme/hero.gif` — record a short branded dashboard loop only if it improves the first screen. |
+| Dashboard loop | <img src="https://img.shields.io/badge/recording-needed-ffe500?style=flat-square" alt="Dashboard GIF needed"> | `assets/readme/dashboard.gif` — record the dashboard interaction from the running app. |
+| Enrollment demo | <img src="https://img.shields.io/badge/recording-needed-ffe500?style=flat-square" alt="Enrollment GIF needed"> | `assets/readme/enrollment.gif` — record passphrase setup and three valid attempts. |
+| Authentication demo | <img src="https://img.shields.io/badge/recording-needed-ffe500?style=flat-square" alt="Authentication GIF needed"> | `assets/readme/authentication.gif` — record one successful and one unsuccessful authentication attempt. |
 
 **Hero image still needed:** `assets/readme/hero.png`
 
 **Demo link placeholder:** `https://<your-deployment-url>` — replace once a deployment URL is confirmed.
 
 ---
+
+<p align="center">
+  <img src="https://img.shields.io/badge/09%20INSTALL-local%20browser-ffe500?style=for-the-badge" alt="Installation">
+</p>
 
 ## INSTALLATION
 
@@ -257,17 +385,25 @@ cd "CadenceLock (Lite) — Keystroke Rhythm Authenticator"
 
 Then either:
 
-1. Open `index.html` directly in a modern browser, or
-2. Use a local development server such as **VS Code Live Server**.
+1. Open `index.html` directly in a modern browser to view the landing page, then use **Experience CadenceLock** or **Launch app** to enter `app.html`, or
+2. Open `app.html` directly to skip the overview and use the verification console, or
+3. Use a local development server such as **VS Code Live Server**.
 
 If using Live Server:
 
 1. Open the project folder in VS Code.
 2. Right-click `index.html`.
 3. Select **Open with Live Server**.
-4. Enroll a passphrase, then switch to **Authenticate** to test unlock behavior.
+4. Use the landing page CTA to enter the application.
+5. Enroll a passphrase, then switch to **Authenticate** to test unlock behavior.
+
+The interface uses native HTML, CSS, SVG, Canvas, and Vanilla JavaScript only. No package installation or framework is required.
 
 ---
+
+<p align="center">
+  <img src="https://img.shields.io/badge/10%20SECURITY%20REALITY-prototype%20scope-ff2f3a?style=for-the-badge" alt="Security reality">
+</p>
 
 ## LIMITATIONS & FUTURE SCOPE
 
@@ -288,29 +424,44 @@ If using Live Server:
 
 ---
 
+<p align="center">
+  <img src="https://img.shields.io/badge/11%20STRUCTURE-vanilla%20modules-2f7cff?style=for-the-badge" alt="Project structure">
+</p>
+
 ## PROJECT STRUCTURE
 
 ```text
 CadenceLock (Lite) — Keystroke Rhythm Authenticator/
 ├── index.html
+├── app.html
 ├── context.md
 ├── README.md
 ├── LICENSE
 ├── .gitattributes
 ├── css/
+│   ├── landing.css
 │   └── style.css
 ├── js/
 │   ├── app.js
+│   ├── app-shell.js
+│   ├── landing.js
 │   ├── timing.js
 │   ├── enrollment.js
 │   ├── authentication.js
 │   └── storage.js
 └── assets/
+    ├── graphics/
+    ├── images/
+    ├── videos/
     └── readme/
 ```
 
 | Module | Responsibility |
 |---|---|
+| [`index.html`](./index.html) | Cinematic landing page with product story, science explainer, capability map, demo slots, and CTA. |
+| [`app.html`](./app.html) | Redesigned Enrollment and Authentication console that preserves the application workflow. |
+| [`js/landing.js`](./js/landing.js) | Landing-only Canvas signal, scroll tracking, pointer tracking, reveals, and illustrative rhythm modes. |
+| [`js/app-shell.js`](./js/app-shell.js) | App-only scroll progress, pointer light, and panel reveals; no key listeners. |
 | [`js/app.js`](./js/app.js) | UI wiring, mode switching, enrollment/auth flows, visualization rendering, and feedback. |
 | [`js/timing.js`](./js/timing.js) | Keystroke capture with `performance.now()`, paste blocking, repeat filtering, and timing synchronization. |
 | [`js/enrollment.js`](./js/enrollment.js) | Three-attempt validation, interval averaging, and rhythm profile generation. |
@@ -331,6 +482,10 @@ Contributor information is not stored in the current repository context.
 <div align="center">
 
 ### CadenceLock (Lite)
+
+<img src="https://img.shields.io/badge/local--first-2f7cff?style=for-the-badge" alt="Local first">
+<img src="https://img.shields.io/badge/explainable--by--design-ffe500?style=for-the-badge" alt="Explainable by design">
+<img src="https://img.shields.io/badge/browser--only-2f7cff?style=for-the-badge" alt="Browser only">
 
 **Browser-only. Local-first. Explainable by design.**
 

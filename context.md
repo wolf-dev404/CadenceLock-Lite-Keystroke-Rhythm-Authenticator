@@ -3,11 +3,25 @@
 ## Project objective
 Build a browser-only keystroke dynamics (typing rhythm) authenticator. The user enrolls by typing a passphrase multiple times; the app stores a rhythm profile (inter-key intervals) and later compares new typing against it with a deterministic similarity score. Hackathon scope: fast, working, explainable.
 
-## Current phase (completed)
+## Current phase
+**Phase 4: Cinematic Landing + Console Redesign** - implemented, browser verification pending.
 **Phase 3: Premium UI + Visualization** - completed.
-**Documentation update:** Professional README redesign - completed.
+**Documentation update:** Professional README redesign and premium visual enhancement - completed.
 
-Phase 1 and Phase 2 remain intact and were reused.
+Phase 1, Phase 2, and Phase 3 logic remain intact and were reused.
+
+Delivered in Phase 4:
+- Converted `index.html` into the primary cinematic landing page and moved the working app to `app.html`.
+- Landing page includes hero, How It Works, Science of Rhythm, feature map, honest demo slots, final CTA, and footer.
+- New visual identity uses black/near-black, electric blue, yellow, red, white, and neutral grey only.
+- Added native visual effects: Canvas biometric signal, CSS liquid motion, scan lines, scroll progress, cursor light, section reveals, magnetic CTA micro-interaction, and illustrative waveform mode controls.
+- `js/landing.js` contains landing-only effects and never registers key listeners that could interfere with typing capture.
+- Redesigned `css/style.css` into a sharp black/yellow/blue/red verification console with angular panels, strong typography, warning stripes, and clear success/failure states.
+- Added `js/app-shell.js` for app-only scroll progress, pointer light, and panel reveals; it does not alter auth logic.
+- Preserved every ID/selector required by `js/app.js` in `app.html` and verified all 75 required IDs are present.
+- Added original SVG assets (`assets/images/hero-poster.svg`, `assets/graphics/cadence-signal.svg`, `assets/graphics/keystroke-strike.svg`) and organized media directories.
+- Kept all screenshots/GIFs as clearly marked placeholders; no fabricated captures or videos were added.
+- Updated README badge colors, architecture diagram, installation path, project structure, and module table for the new landing/app split.
 
 Delivered in Phase 3:
 - Replaced the Phase 1 test harness with a two-mode UI: **Enrollment** and **Authentication**.
@@ -22,32 +36,41 @@ Delivered in Phase 3:
 - Cadence visualization rendering expected vs actual intervals from real scoring details (`lastAuthComparison.details`), with per-interval ms values, per-interval scores, match/close/miss states, and animated bars.
 - Live typing feedback (character counts, progress bars, keystroke pulse, live interval bars).
 - Profile information panel, attempt-history presentation, and confirmations for destructive actions.
-- Professional GitHub README redesign (hero, feature grid, 3 Mermaid workflow diagrams, architecture diagram, scoring explanation, technology badges, feature table, visual gallery placeholders, honest limitations, project structure).
+- Professional GitHub README redesign (hero, feature grid, 4 Mermaid diagrams, architecture diagram, scoring explanation, technology badges, feature cards, visual gallery placeholders, honest limitations, project structure).
+- Premium README visual enhancement: dark biometric hero console, coordinated cyan/blue/violet/green/red badge system, colored section separators, product-style feature cards, color-coded Mermaid nodes, pending screenshot/animation placeholders, and no broken local image embeds.
 
 ## Project structure
 ```text
 CadenceLock (Lite) — Keystroke Rhythm Authenticator/
-├── index.html
+├── index.html             # Cinematic landing page
+├── app.html               # Working enrollment + authentication console
 ├── context.md
 ├── README.md
 ├── LICENSE
 ├── .gitattributes
 ├── css/
-│   └── style.css
+│   ├── landing.css        # Landing visual system
+│   └── style.css          # App console visual system
 ├── js/
-│   ├── app.js            # Phase 3 UI/workflow wiring (enroll + auth + visualization)
-│   ├── timing.js         # Keystroke timing capture + sync
-│   ├── enrollment.js     # Enrollment attempts + profile averaging
-│   ├── authentication.js # Similarity scoring
-│   └── storage.js        # LocalStorage save/load/clear (profile + history)
+│   ├── app.js             # Phase 3 UI/workflow wiring (enroll + auth + visualization)
+│   ├── app-shell.js       # App-only decorative scroll/pointer effects
+│   ├── landing.js         # Landing-only Canvas/SVG/CSS effects
+│   ├── timing.js          # Keystroke timing capture + sync
+│   ├── enrollment.js      # Enrollment attempts + profile averaging
+│   ├── authentication.js  # Similarity scoring
+│   └── storage.js         # LocalStorage save/load/clear (profile + history)
 └── assets/
-    └── readme/           # README screenshot/image placeholders (files pending)
+    ├── graphics/          # Original SVG signal graphics
+    ├── images/            # Original SVG poster/image assets
+    ├── videos/            # Pending real recordings
+    └── readme/            # README screenshot/GIF placeholders (files pending)
 ```
 
 ## Tech stack
 - HTML5
-- CSS3 (minimal functional styling)
+- CSS3
 - Vanilla JavaScript (ES6 modules)
+- Native SVG and Canvas API
 - Browser `localStorage`
 - `performance.now()` for timing
 
@@ -164,13 +187,28 @@ Responsibilities:
 ]
 ```
 
-## Tests performed (Phase 1 + Phase 2 + Phase 3)
+## Tests performed (Phase 1 + Phase 2 + Phase 3 + Phase 4)
+
+### Phase 4 UI redesign checks - performed
+- Audited original app markup from git history before replacing `index.html`.
+- Verified all 75 IDs referenced by `js/app.js` exist in `app.html`; zero missing IDs.
+- Verified no duplicate IDs in `index.html` or `app.html`.
+- Verified all local `href`/`src` paths and hash targets in `index.html` and `app.html` resolve; zero broken local links/media paths.
+- `node --check` passed for `js/timing.js`, `js/storage.js`, `js/authentication.js`, `js/enrollment.js`, `js/app.js`, `js/landing.js`, and `js/app-shell.js`.
+- CSS brace balance passed for `css/landing.css` (252/252) and `css/style.css` (296/296).
+- Checked source for React/Vue/Angular/Svelte/Three.js/GSAP/jQuery/Bootstrap/Tailwind/Framer/npm/CDN dependency references; none found.
+- Checked landing/app/CSS/JS source for purple, pink, and green palette references; none found.
+- `git diff --check` passed with only expected LF-to-CRLF normalization warnings.
+- Browser interaction, responsive rendering, reduced-motion behavior, and Canvas/SVG animation were not executed in this CLI environment.
 
 ### README redesign checks - performed
 - Inspected `context.md`, `index.html`, `css/style.css`, `js/app.js`, `js/timing.js`, `js/enrollment.js`, `js/authentication.js`, and `js/storage.js` before writing README.
-- README rewritten with GitHub-compatible HTML/Markdown, Mermaid diagrams, badges, architecture diagram, scoring explanation, feature tables, visual gallery placeholders, and honest limitations.
-- Internal image paths verified against `assets/readme/`; all referenced screenshot/hero images are explicitly marked as placeholders because files are not present.
-- Mermaid diagram source checked manually; node labels were simplified to avoid parser-hostile punctuation/keywords.
+- README rewritten with GitHub-compatible HTML/Markdown, Mermaid diagrams, badges, architecture diagram, scoring explanation, feature cards, visual gallery placeholders, and honest limitations.
+- Premium visual enhancement applied without changing application logic: hero console graphic, coordinated accent badges, section separators, feature cards, colored Mermaid node classes, and pending screenshot/GIF placeholders.
+- Internal image embeds checked; no broken local `assets/readme/*.png` or `assets/readme/*.gif` image embeds remain. Pending assets are listed as text/badge placeholders only.
+- All shields.io badge URLs verified with HTTP 200 responses.
+- Unsupported `<style>`, `<script>`, `style=`, and `javascript:` usage checked and not present in README.
+- Four Mermaid blocks verified by source inspection; all use `flowchart TD` with `classDef` styling. Existing workflow logic was preserved while labels were simplified to avoid parser-hostile punctuation/keywords.
 
 
 
@@ -199,12 +237,15 @@ Responsibilities:
 
 ## Known limitations / issues
 - No automated browser/E2E tests; manual browser sanity check still required.
+- Phase 4 landing/app redesign is syntax- and reference-verified only; Canvas motion, pointer effects, reveals, responsive rendering, and reduced-motion behavior still need a live browser check.
 - Multi-character insertion is intentionally blocked/reset (cannot reconstruct per-char timing honestly).
 - Tolerance recalculation on slider only applies to the last passphrase-matched comparison (mismatch attempts have no rhythm score).
 - Incomplete timing on a passphrase-matched auth attempt is denied but not added to history (treated as invalid capture, not a scored auth attempt).
 - Enrollment "save failed after 3 attempts" path resets in-memory attempts and asks user to retry (safe; does not overwrite existing saved profile).
 - `app.js` is browser-only (`document`).
-- README visual gallery images are placeholders only; no screenshots/hero image files are present yet.
+- README visual gallery images and animation slots are placeholders only; no screenshots, hero images, or GIF files are present yet.
+- No animated GIFs are embedded because no real screen recordings are available; GitHub-compatible badges/text mark every GIF path as pending.
+- Mermaid diagrams were source-checked only in this CLI; GitHub live Mermaid rendering was not executed here.
 - No confirmed deployment URL is documented; README uses a demo link placeholder.
 - Contributor names are not confirmed in repository context; README uses a placeholder.
 
@@ -215,6 +256,10 @@ Responsibilities:
 - Capture and add `assets/readme/unlocked.png`.
 - Capture and add `assets/readme/access-denied.png`.
 - Capture and add `assets/readme/cadence-comparison.png`.
+- Record and add `assets/readme/hero.gif` only if a real branded loop improves the first screen.
+- Record and add `assets/readme/dashboard.gif` from real app interaction.
+- Record and add `assets/readme/enrollment.gif` from a real three-attempt enrollment.
+- Record and add `assets/readme/authentication.gif` from real successful and unsuccessful unlock attempts.
 - Replace README demo link placeholder with the real deployment URL if/when deployed.
 - Add confirmed contributor names/credits if available.
 
@@ -224,20 +269,23 @@ Responsibilities:
 - Server-side verification and encrypted/database-backed profile storage (documented as future scope, not implemented).
 - More robust stats (mean/stddev visual), advanced anomaly detection, and deeper accessibility audit.
 
-## Next development phase (Phase 4 suggestion)
-**Phase 4: Demo Assets + Verification**
-1. Capture the six README image assets listed above from the running app.
-2. Replace placeholders in `README.md` and add a real demo URL if deployed.
-3. Run the full manual browser checklist and update `context.md` with actual browser results.
-4. Optional: add a passphrase visibility toggle and confirm passphrase hint behavior for demos.
-5. Keep timing/enrollment/auth/storage logic unchanged unless a real bug is found.
+## Next development phase (Phase 5 suggestion)
+**Phase 5: Demo Assets + Browser Verification**
+1. Capture the six README image assets listed above from the running `app.html` console.
+2. Record any genuine GIF assets listed above; leave GIF placeholders untouched until real recordings exist.
+3. Replace placeholders in `README.md` and add a real demo URL if deployed.
+4. Run the full manual browser checklist against both `index.html` and `app.html`, then update `context.md` with actual browser results.
+5. Verify Canvas motion, pointer light, scroll reveals, reduced-motion, mobile overflow, console errors, and CTA navigation in a live browser.
+6. Optional: add a passphrase visibility toggle and confirm passphrase hint behavior for demos.
+7. Keep timing/enrollment/auth/storage logic unchanged unless a real bug is found.
 
 ## Instructions for the next AI coding session
 - Read this `context.md` first.
 - Do not rebuild from scratch; reuse `timing.js`, `enrollment.js`, `authentication.js`, `storage.js`.
 - Preserve the no-framework, no-backend constraint.
-- Keep the app runnable by opening `index.html` (ES modules).
+- Keep `index.html` as the landing page and `app.html` as the working console; both use native ES modules and should run from a local browser or static server.
 - The comparison result object in `js/app.js` (`buildComparisonResult` / `lastAuthComparison`) is the visualization source of truth.
+- Do not add key listeners in `js/landing.js` or `js/app-shell.js`; timing capture must remain isolated to `js/timing.js` on the two app inputs.
 - README is now product-facing; do not add fake screenshots or claim deployment/testing that has not happened.
 - If you change behavior, update `context.md` (tests, limitations, next steps) before finishing.
 - Prefer small, testable UI additions over refactors.

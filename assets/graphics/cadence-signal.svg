@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200">
+  <defs>
+    <pattern id="microGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0v28" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="200" fill="#07080a"/>
+  <rect width="560" height="200" fill="url(#microGrid)"/>
+  <path d="M10 122c54 0 60-72 112-72s56 86 110 86 63-104 116-104 61 94 122 94" fill="none" stroke="#2f7cff" stroke-opacity=".7" stroke-width="14"/>
+  <path d="M10 114c54 0 60-72 112-72s56 86 110 86 63-104 116-104 61 94 122 94" fill="none" stroke="#ffe500" stroke-width="3"/>
+  <path d="M20 170h520" stroke="#ffffff" stroke-opacity=".2" stroke-width="2"/>
+  <g fill="#ff2f3a">
+    <rect x="118" y="38" width="5" height="112"/><rect x="286" y="38" width="5" height="112"/><rect x="452" y="38" width="5" height="112"/>
+  </g>
+</svg>

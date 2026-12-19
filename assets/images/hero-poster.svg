@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0v54" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2f7cff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#2f7cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="yellowGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe500" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#ffe500" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+  </defs>
+  <rect width="900" height="900" fill="#050505"/>
+  <rect width="900" height="900" fill="url(#grid)"/>
+  <circle cx="260" cy="250" r="260" fill="url(#blueGlow)" filter="url(#blur)"/>
+  <circle cx="690" cy="650" r="250" fill="url(#yellowGlow)" filter="url(#blur)"/>
+  <path d="M60 438c86 0 96-118 170-118s77 142 156 142 94-192 176-192 108 168 182 168 76-74 96-74" fill="none" stroke="#2f7cff" stroke-opacity=".65" stroke-width="22"/>
+  <path d="M60 426c86 0 96-118 170-118s77 142 156 142 94-192 176-192 108 168 182 168 76-74 96-74" fill="none" stroke="#ffe500" stroke-width="5"/>
+  <path d="M120 690h660M120 720h520M120 750h390" stroke="#ffffff" stroke-opacity=".18" stroke-width="3"/>
+  <g fill="#0a0b0d" stroke="#ffffff" stroke-opacity=".26" stroke-width="2">
+    <rect x="120" y="586" width="70" height="70"/><rect x="204" y="586" width="70" height="70"/>
+    <rect x="288" y="586" width="70" height="70"/><rect x="372" y="586" width="70" height="70"/>
+    <rect x="456" y="586" width="70" height="70"/><rect x="540" y="586" width="70" height="70"/>
+    <rect x="624" y="586" width="70" height="70"/><rect x="708" y="586" width="70" height="70"/>
+  </g>
+  <rect x="288" y="586" width="70" height="70" fill="#ffe500" stroke="#ffe500"/>
+  <rect x="540" y="586" width="70" height="70" fill="#2f7cff" stroke="#2f7cff"/>
+  <path d="M450 80h120l70 70v110H450V80Z" fill="none" stroke="#ff2f3a" stroke-width="4" stroke-opacity=".85"/>
+  <path d="M510 138h28v58h-28z" fill="#ff2f3a" fill-opacity=".8"/>
+  <path d="M120 100h220M120 130h140" stroke="#ffe500" stroke-width="4"/>
+  <path d="M700 90l80 80M780 90l-80 80" stroke="#ffffff" stroke-opacity=".28" stroke-width="3"/>
+</svg>
