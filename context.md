@@ -4,11 +4,12 @@
 Build a browser-only keystroke dynamics (typing rhythm) authenticator. The user enrolls by typing a passphrase multiple times; the app stores a rhythm profile (inter-key intervals) and later compares new typing against it with a deterministic similarity score. Hackathon scope: fast, working, explainable.
 
 ## Current phase (completed)
-**Phase 2: Complete Authentication Workflow** - completed.
+**Phase 3: Premium UI + Visualization** - completed.
+**Documentation update:** Professional README redesign - completed.
 
-Phase 1 (core foundation) remains intact and was reused.
+Phase 1 and Phase 2 remain intact and were reused.
 
-Delivered in Phase 2:
+Delivered in Phase 3:
 - Replaced the Phase 1 test harness with a two-mode UI: **Enrollment** and **Authentication**.
 - Full enrollment workflow: set passphrase, 3 matching attempts (1/3, 2/3, 3/3), per-attempt validation, profile save on completion.
 - Full authentication workflow: load saved profile, passphrase check first, rhythm scoring second, UNLOCKED/ACCESS DENIED decision.
@@ -17,6 +18,11 @@ Delivered in Phase 2:
 - Phase-3-ready comparison result object/JSON (expected/actual per interval, per-interval score, match/mismatch, overall similarity).
 - Optional recent-attempt history (last 5) persisted in LocalStorage.
 - Mode switching resets transient timing state to prevent enrollment/auth mixing.
+- Premium dark biometric dashboard UI: dark charcoal/navy surfaces, cyan/blue accents, controlled glow, responsive layout, reduced-motion support.
+- Cadence visualization rendering expected vs actual intervals from real scoring details (`lastAuthComparison.details`), with per-interval ms values, per-interval scores, match/close/miss states, and animated bars.
+- Live typing feedback (character counts, progress bars, keystroke pulse, live interval bars).
+- Profile information panel, attempt-history presentation, and confirmations for destructive actions.
+- Professional GitHub README redesign (hero, feature grid, 3 Mermaid workflow diagrams, architecture diagram, scoring explanation, technology badges, feature table, visual gallery placeholders, honest limitations, project structure).
 
 ## Project structure
 ```text
@@ -29,12 +35,13 @@ CadenceLock (Lite) — Keystroke Rhythm Authenticator/
 ├── css/
 │   └── style.css
 ├── js/
-│   ├── app.js            # Phase 2 UI/workflow wiring (enroll + auth + history)
+│   ├── app.js            # Phase 3 UI/workflow wiring (enroll + auth + visualization)
 │   ├── timing.js         # Keystroke timing capture + sync
 │   ├── enrollment.js     # Enrollment attempts + profile averaging
 │   ├── authentication.js # Similarity scoring
 │   └── storage.js        # LocalStorage save/load/clear (profile + history)
 └── assets/
+    └── readme/           # README screenshot/image placeholders (files pending)
 ```
 
 ## Tech stack
@@ -91,15 +98,18 @@ History (Phase 2):
 - `clearHistory()` - removes history key.
 - `getHistoryKey()` - returns `cadenceLockHistory`.
 
-### `js/app.js` (Phase 2 rewrite of UI wiring)
+### `js/app.js` (Phase 3 UI wiring)
 Responsibilities:
 - Wires two separate `createTimingTracker` instances (enrollment input, auth input) to prevent state mixing.
 - Mode switching (Enrollment/Authentication tabs): resets transient timing state on switch; focuses relevant input.
 - Enrollment workflow UI: passphrase setup, attempt progress (1/3 etc.), record attempt (button or Enter), validation/error messaging, reset input, restart enrollment (keeps saved profile), clear saved profile.
 - Authentication workflow UI: profile gate (no profile => disabled/message), tolerance slider, unlock (button or Enter), decision banner + feedback panel.
 - Scoring/tolerance: slider 5-100% (default 30%) -> tolerance ratio passed to `scoreRhythm`; fixed acceptance threshold `70%`; recalculates displayed score for last passphrase-matched comparison when slider changes.
-- Builds/stores a Phase-3-ready comparison result object and renders JSON.
+- Builds/stores a Phase-3-ready comparison result object.
+- Renders cadence visualization from real scoring details (`buildComparisonResult` / `lastAuthComparison`): expected vs actual bars, ms values, per-interval scores, match/close/miss tags, animated widths, summary metrics.
+- Renders live typing interval bars, character counts, progress bars, and keystroke pulse feedback.
 - Renders/saves recent auth history (last 5) with timestamp/similarity/pass/fail.
+- Uses confirmations for destructive actions (clear profile, clear history, restart enrollment).
 
 ## Enrollment workflow (Phase 2)
 1. User enters a custom passphrase and clicks **Set passphrase** (empty rejected). Setting a target resets in-memory attempt state only; **existing saved profile is not overwritten**.
@@ -154,7 +164,15 @@ Responsibilities:
 ]
 ```
 
-## Tests performed (Phase 1 + Phase 2)
+## Tests performed (Phase 1 + Phase 2 + Phase 3)
+
+### README redesign checks - performed
+- Inspected `context.md`, `index.html`, `css/style.css`, `js/app.js`, `js/timing.js`, `js/enrollment.js`, `js/authentication.js`, and `js/storage.js` before writing README.
+- README rewritten with GitHub-compatible HTML/Markdown, Mermaid diagrams, badges, architecture diagram, scoring explanation, feature tables, visual gallery placeholders, and honest limitations.
+- Internal image paths verified against `assets/readme/`; all referenced screenshot/hero images are explicitly marked as placeholders because files are not present.
+- Mermaid diagram source checked manually; node labels were simplified to avoid parser-hostile punctuation/keywords.
+
+
 
 ### Automated/node sanity checks (logic) - performed
 - `node --check` passed for `js/timing.js`, `js/storage.js`, `js/authentication.js`, `js/enrollment.js`, `js/app.js`.
@@ -186,29 +204,40 @@ Responsibilities:
 - Incomplete timing on a passphrase-matched auth attempt is denied but not added to history (treated as invalid capture, not a scored auth attempt).
 - Enrollment "save failed after 3 attempts" path resets in-memory attempts and asks user to retry (safe; does not overwrite existing saved profile).
 - `app.js` is browser-only (`document`).
-- Visual cadence bars/graphs are not implemented yet (Phase 3); JSON comparison data is prepared.
+- README visual gallery images are placeholders only; no screenshots/hero image files are present yet.
+- No confirmed deployment URL is documented; README uses a demo link placeholder.
+- Contributor names are not confirmed in repository context; README uses a placeholder.
 
-## Features not yet implemented (next phases)
-- Visual rhythm comparison (expected vs actual bars/lines) using comparison result details.
-- Polished/demo-ready visual design and layout refinements.
+## Documentation / assets still pending
+- Capture and add `assets/readme/hero.png`.
+- Capture and add `assets/readme/dashboard.png`.
+- Capture and add `assets/readme/enrollment.png`.
+- Capture and add `assets/readme/unlocked.png`.
+- Capture and add `assets/readme/access-denied.png`.
+- Capture and add `assets/readme/cadence-comparison.png`.
+- Replace README demo link placeholder with the real deployment URL if/when deployed.
+- Add confirmed contributor names/credits if available.
+
+## Features not yet implemented (future)
 - Optional threshold control UI (currently fixed at 70% by design).
 - Optional named/multiple profiles.
-- More robust stats (mean/stddev visual), animations, and presentation polish.
+- Server-side verification and encrypted/database-backed profile storage (documented as future scope, not implemented).
+- More robust stats (mean/stddev visual), advanced anomaly detection, and deeper accessibility audit.
 
-## Next development phase (Phase 3 suggestion)
-**Phase 3: Visualization + Demo Polish**
-1. Render a visual cadence comparison from `lastAuthComparison.details` (expected vs actual bars per interval, color-coded by match/mismatch/score).
-2. Show per-interval score labels/tooltips and overall similarity prominently.
-3. Improve demo UX (clear "Enroll" then "Unlock" narrative, better spacing/typography, responsive layout).
-4. Add small safeguards/quality-of-life: disable unlock while no profile, show enrolled passphrase hint toggle, confirm before clearing profile/history.
+## Next development phase (Phase 4 suggestion)
+**Phase 4: Demo Assets + Verification**
+1. Capture the six README image assets listed above from the running app.
+2. Replace placeholders in `README.md` and add a real demo URL if deployed.
+3. Run the full manual browser checklist and update `context.md` with actual browser results.
+4. Optional: add a passphrase visibility toggle and confirm passphrase hint behavior for demos.
 5. Keep timing/enrollment/auth/storage logic unchanged unless a real bug is found.
-6. Run manual browser test checklist and update `context.md` with actual results.
 
 ## Instructions for the next AI coding session
 - Read this `context.md` first.
 - Do not rebuild from scratch; reuse `timing.js`, `enrollment.js`, `authentication.js`, `storage.js`.
 - Preserve the no-framework, no-backend constraint.
 - Keep the app runnable by opening `index.html` (ES modules).
-- The comparison result object in `js/app.js` (`buildComparisonResult` / `lastAuthComparison`) is the Phase 3 visualization input.
+- The comparison result object in `js/app.js` (`buildComparisonResult` / `lastAuthComparison`) is the visualization source of truth.
+- README is now product-facing; do not add fake screenshots or claim deployment/testing that has not happened.
 - If you change behavior, update `context.md` (tests, limitations, next steps) before finishing.
 - Prefer small, testable UI additions over refactors.
