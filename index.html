@@ -1,0 +1,430 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadenceLock (Lite) — Keystroke Rhythm Authenticator</title>
+  <meta name="description" content="Browser-based keystroke dynamics authentication. Enroll a typing rhythm and unlock with cadence verification.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="app">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 12h2l2.2-6 3.3 12L13 6l2.2 6H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-name-wrap">
+          <div class="brand-name">CadenceLock <span class="edition">LITE</span></div>
+          <div class="brand-tag">Keystroke rhythm authentication</div>
+        </div>
+      </div>
+
+      <nav class="mode-nav" aria-label="Application mode">
+        <button id="tabEnroll" class="mode-tab active" type="button" data-mode="enroll" aria-pressed="true">
+          <span class="mode-tab-num">01</span>
+          <span class="mode-tab-label">Enroll</span>
+        </button>
+        <button id="tabAuth" class="mode-tab" type="button" data-mode="auth" aria-pressed="false">
+          <span class="mode-tab-num">02</span>
+          <span class="mode-tab-label">Authenticate</span>
+        </button>
+      </nav>
+
+      <div class="header-status">
+        <div class="status-pill" id="systemStatusPill" title="System status">
+          <span class="status-indicator" id="systemStatusDot"></span>
+          <span class="status-pill-label">System</span>
+          <strong id="systemStatusText">Ready</strong>
+        </div>
+        <div class="status-pill" id="profileStatusPill" title="Profile status">
+          <span class="status-indicator" id="profileBadgeDot"></span>
+          <span class="status-pill-label">Profile</span>
+          <strong id="profileBadgeText">Not enrolled</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="main-col">
+        <!-- ENROLLMENT MODE -->
+        <section id="enrollMode" class="mode-panel" aria-labelledby="enroll-heading">
+          <div class="panel panel-primary">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Step-by-step enrollment</p>
+                <h2 id="enroll-heading" class="panel-title">Create your rhythm profile</h2>
+                <p class="panel-sub">Set a passphrase and type it three times naturally. CadenceLock learns the timing between your keystrokes.</p>
+              </div>
+              <div class="panel-head-right">
+                <span class="meta-chip" id="enrollStateMeta">Not started</span>
+              </div>
+            </div>
+
+            <div class="enroll-steps" aria-label="Enrollment progress">
+              <div class="step-rail">
+                <div class="step-rail-fill" id="enrollProgressFill" style="width:0%"></div>
+              </div>
+              <div class="step-items">
+                <div class="step-item active" id="stepItem1" data-step="1">
+                  <div class="step-num">01</div>
+                  <div class="step-body">
+                    <div class="step-label">Attempt 1</div>
+                    <div class="step-state" id="stepState1">Current</div>
+                  </div>
+                </div>
+                <div class="step-item" id="stepItem2" data-step="2">
+                  <div class="step-num">02</div>
+                  <div class="step-body">
+                    <div class="step-label">Attempt 2</div>
+                    <div class="step-state" id="stepState2">Pending</div>
+                  </div>
+                </div>
+                <div class="step-item" id="stepItem3" data-step="3">
+                  <div class="step-num">03</div>
+                  <div class="step-body">
+                    <div class="step-label">Attempt 3</div>
+                    <div class="step-state" id="stepState3">Pending</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="field-label" for="enrollPassphraseInput">Passphrase to enroll</label>
+              <div class="input-row">
+                <div class="input-shell">
+                  <span class="input-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 10V7a5 5 0 0110 0v3M6 10h12v9H6v-9z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <input id="enrollPassphraseInput" class="text-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="e.g. cadence-lock" aria-describedby="enroll-passphrase-hint" />
+                </div>
+                <button id="setPassphraseBtn" type="button" class="btn btn-primary">Set passphrase</button>
+              </div>
+              <p id="enroll-passphrase-hint" class="field-hint">Choose a passphrase you'll type the same way each time. Minimum 2 characters.</p>
+            </div>
+
+            <div class="target-strip">
+              <div class="target-item">
+                <span class="target-k">Target passphrase</span>
+                <strong id="targetPassphraseDisplay" class="target-v mono">(not set)</strong>
+              </div>
+              <div class="target-item">
+                <span class="target-k">Progress</span>
+                <strong id="attemptProgressDisplay" class="target-v">0 / 3</strong>
+              </div>
+              <div class="target-item">
+                <span class="target-k">Current attempt</span>
+                <strong id="currentAttemptDisplay" class="target-v">Set passphrase</strong>
+              </div>
+            </div>
+
+            <div class="form-block type-block">
+              <div class="field-label-row">
+                <label class="field-label" for="enrollTypingInput">Type the passphrase <span class="label-accent">(Attempt <span id="attemptLabelInline">1</span> of 3)</span></label>
+                <div class="live-char-count" aria-live="polite">
+                  <span class="live-char-label">Chars</span>
+                  <strong id="enrollCharCount">0</strong>
+                  <span class="live-char-sep">/</span>
+                  <span id="enrollTargetCharCount">0</span>
+                </div>
+              </div>
+              <div class="input-row">
+                <div class="input-shell input-shell-typing" id="enrollInputShell">
+                  <span class="input-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <input id="enrollTypingInput" class="text-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Set a passphrase first..." disabled aria-describedby="enroll-type-hint" />
+                  <span class="keystroke-pulse" id="enrollKeystrokePulse" aria-hidden="true"></span>
+                </div>
+                <button id="recordAttemptBtn" type="button" class="btn btn-primary btn-action" disabled>
+                  <span class="btn-action-text">Record attempt</span>
+                  <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="input-meta-row">
+                <p id="enroll-type-hint" class="field-hint">Paste is blocked. Press <kbd>Enter</kbd> to record. Timing is captured per key press.</p>
+                <div class="typing-progress-mini">
+                  <div class="typing-progress-track"><div class="typing-progress-fill" id="enrollTypingProgress" style="width:0%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="enrollMessage" class="message" role="status" aria-live="polite">
+              <span class="message-icon" aria-hidden="true"></span>
+              <span class="message-text">Set a passphrase to begin enrollment.</span>
+            </div>
+
+            <div class="actions-row">
+              <button id="resetEnrollInputBtn" type="button" class="btn btn-ghost">Reset input</button>
+              <button id="restartEnrollmentBtn" type="button" class="btn btn-ghost">Restart enrollment</button>
+              <button id="clearProfileBtn" type="button" class="btn btn-danger-ghost">Clear saved profile</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head compact">
+              <div>
+                <p class="panel-kicker">Live capture</p>
+                <h3 class="panel-title-sm">Actual typing intervals</h3>
+              </div>
+              <span class="meta-chip" id="enrollLiveMeta">0 chars · 0 intervals</span>
+            </div>
+            <p class="field-hint viz-hint">Intervals appear as you type. This shows the rhythm being captured for the current attempt.</p>
+            <div id="enrollLiveViz" class="viz-container viz-compact" aria-label="Live enrollment interval visualization">
+              <div class="viz-empty">
+                <div class="viz-empty-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 18h2V9H4v9zm7 0h2V5h-2v13zm7 0h2v-7h-2v7z" stroke="currentColor" stroke-width="1.2"/></svg>
+                </div>
+                <p class="viz-empty-title">No timing captured yet</p>
+                <p class="viz-empty-text">Start typing the passphrase to see live inter-key intervals.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AUTHENTICATION MODE -->
+        <section id="authMode" class="mode-panel hidden" aria-labelledby="auth-heading">
+          <div class="panel panel-primary">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Rhythm verification</p>
+                <h2 id="auth-heading" class="panel-title">Authenticate</h2>
+                <p class="panel-sub">Type the enrolled passphrase with your natural cadence. Access requires both a correct passphrase and a matching rhythm.</p>
+              </div>
+              <div class="panel-head-right">
+                <span class="meta-chip" id="authStateMeta">Locked</span>
+              </div>
+            </div>
+
+            <div class="target-strip">
+              <div class="target-item">
+                <span class="target-k">Enrolled passphrase</span>
+                <strong id="authPassphraseDisplay" class="target-v mono">(no profile)</strong>
+              </div>
+              <div class="target-item">
+                <span class="target-k">Acceptance threshold</span>
+                <strong class="target-v"><span id="thresholdDisplay">70</span>%</strong>
+              </div>
+              <div class="target-item">
+                <span class="target-k">Selected tolerance</span>
+                <strong id="toleranceValueDisplay" class="target-v accent">30%</strong>
+              </div>
+            </div>
+
+            <div class="form-block tolerance-block">
+              <div class="field-label-row">
+                <label class="field-label" for="toleranceSlider">Timing tolerance</label>
+                <div class="tolerance-readout"><span id="toleranceLabel">30</span><span class="tolerance-unit">%</span></div>
+              </div>
+              <div class="slider-row">
+                <span class="slider-bound">5%</span>
+                <input id="toleranceSlider" class="range-input" type="range" min="5" max="100" value="30" step="1" aria-describedby="tolerance-hint" />
+                <span class="slider-bound">100%</span>
+              </div>
+              <p id="tolerance-hint" class="field-hint">Higher tolerance allows more timing deviation per interval. The final decision uses a fixed 70% similarity threshold.</p>
+            </div>
+
+            <div class="form-block type-block">
+              <div class="field-label-row">
+                <label class="field-label" for="authTypingInput">Type passphrase to unlock</label>
+                <div class="live-char-count" aria-live="polite">
+                  <span class="live-char-label">Chars</span>
+                  <strong id="authCharCount">0</strong>
+                  <span class="live-char-sep">/</span>
+                  <span id="authTargetCharCount">0</span>
+                </div>
+              </div>
+              <div class="input-row">
+                <div class="input-shell input-shell-typing" id="authInputShell">
+                  <span class="input-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M5.2 6.2l2.1 2.1m9.4 9.4 2.1 2.1M3 12h3m12 0h3M5.2 17.8l2.1-2.1m9.4-9.4 2.1-2.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  </span>
+                  <input id="authTypingInput" class="text-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Enroll a profile first..." disabled aria-describedby="auth-type-hint" />
+                  <span class="keystroke-pulse" id="authKeystrokePulse" aria-hidden="true"></span>
+                </div>
+                <button id="unlockBtn" type="button" class="btn btn-primary btn-action" disabled>
+                  <span class="btn-action-text">Verify &amp; unlock</span>
+                  <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3M6 10h12v9H6v-9z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="input-meta-row">
+                <p id="auth-type-hint" class="field-hint">Paste is blocked. Press <kbd>Enter</kbd> to verify.</p>
+                <div class="typing-progress-mini">
+                  <div class="typing-progress-track"><div class="typing-progress-fill" id="authTypingProgress" style="width:0%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="authDecision" class="decision-banner neutral" role="status" aria-live="polite">
+              <div class="decision-icon" id="authDecisionIcon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="decision-copy">
+                <div class="decision-label">Authentication status</div>
+                <div id="authDecisionText" class="decision-text">Waiting for authentication</div>
+                <div id="authDecisionSub" class="decision-sub">Enroll a profile, then type your passphrase to verify your rhythm.</div>
+              </div>
+              <div class="decision-score" id="decisionScoreWrap">
+                <span class="decision-score-label">Similarity</span>
+                <strong class="decision-score-value" id="decisionScoreValue">—</strong>
+              </div>
+            </div>
+
+            <div id="authMessage" class="message" role="status" aria-live="polite">
+              <span class="message-icon" aria-hidden="true"></span>
+              <span class="message-text">Enroll a profile first, then come back to authenticate.</span>
+            </div>
+
+            <div class="actions-row">
+              <button id="resetAuthInputBtn" type="button" class="btn btn-ghost">Reset input</button>
+              <button id="clearHistoryBtn" type="button" class="btn btn-ghost">Clear history</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head compact">
+              <div>
+                <p class="panel-kicker">Verification details</p>
+                <h3 class="panel-title-sm">Attempt feedback</h3>
+              </div>
+              <span class="meta-chip" id="authScoreMeta">No attempt yet</span>
+            </div>
+            <div class="feedback-grid">
+              <div class="feedback-item">
+                <span class="feedback-k">Passphrase correct</span>
+                <strong id="fbPassphrase" class="feedback-v">—</strong>
+              </div>
+              <div class="feedback-item">
+                <span class="feedback-k">Similarity</span>
+                <strong id="fbSimilarity" class="feedback-v">—</strong>
+              </div>
+              <div class="feedback-item">
+                <span class="feedback-k">Threshold</span>
+                <strong id="fbThreshold" class="feedback-v">70%</strong>
+              </div>
+              <div class="feedback-item">
+                <span class="feedback-k">Tolerance</span>
+                <strong id="fbTolerance" class="feedback-v">30%</strong>
+              </div>
+              <div class="feedback-item">
+                <span class="feedback-k">Decision</span>
+                <strong id="fbDecision" class="feedback-v">—</strong>
+              </div>
+              <div class="feedback-item">
+                <span class="feedback-k">Intervals compared</span>
+                <strong id="fbIntervals" class="feedback-v">—</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-col">
+        <section class="panel viz-panel" aria-labelledby="viz-heading">
+          <div class="panel-head compact">
+            <div>
+              <p class="panel-kicker">Rhythm analysis</p>
+              <h2 id="viz-heading" class="panel-title-sm">Cadence comparison</h2>
+            </div>
+            <span class="meta-chip" id="comparisonMeta">No comparison yet</span>
+          </div>
+
+          <div class="viz-legend" aria-label="Chart legend">
+            <span class="legend-item"><span class="legend-swatch expected"></span>Expected</span>
+            <span class="legend-item"><span class="legend-swatch actual"></span>Actual</span>
+            <span class="legend-item"><span class="legend-swatch match"></span>Match</span>
+            <span class="legend-item"><span class="legend-swatch mismatch"></span>Mismatch</span>
+          </div>
+
+          <div id="comparisonViz" class="viz-container" aria-label="Expected versus actual cadence visualization">
+            <div class="viz-empty">
+              <div class="viz-empty-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M3 20h18M5 16V9m4 7V5m4 11v-7m4 7V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </div>
+              <p class="viz-empty-title">No comparison yet</p>
+              <p class="viz-empty-text">Authenticate to compare your live typing rhythm against the enrolled profile.</p>
+            </div>
+          </div>
+
+          <div class="viz-summary" id="vizSummary">
+            <div class="viz-summary-item">
+              <span class="viz-summary-k">Overall similarity</span>
+              <strong class="viz-summary-v" id="vizOverallSimilarity">—</strong>
+            </div>
+            <div class="viz-summary-item">
+              <span class="viz-summary-k">Matched intervals</span>
+              <strong class="viz-summary-v" id="vizMatchedCount">—</strong>
+            </div>
+            <div class="viz-summary-item">
+              <span class="viz-summary-k">Mismatched</span>
+              <strong class="viz-summary-v" id="vizMismatchCount">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="profile-heading">
+          <div class="panel-head compact">
+            <div>
+              <p class="panel-kicker">Stored identity</p>
+              <h2 id="profile-heading" class="panel-title-sm">Profile information</h2>
+            </div>
+            <span class="meta-chip" id="profileMeta">LocalStorage: empty</span>
+          </div>
+          <div class="profile-grid">
+            <div class="profile-stat">
+              <span class="profile-stat-k">Status</span>
+              <strong class="profile-stat-v" id="profileStatusValue">Not enrolled</strong>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat-k">Passphrase length</span>
+              <strong class="profile-stat-v" id="profileLengthValue">—</strong>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat-k">Samples enrolled</span>
+              <strong class="profile-stat-v" id="profileSamplesValue">0 / 3</strong>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat-k">Intervals stored</span>
+              <strong class="profile-stat-v" id="profileIntervalsValue">—</strong>
+            </div>
+          </div>
+          <p class="field-hint profile-note" id="profileNote">No profile is stored on this device yet. Complete enrollment to create one.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="history-heading">
+          <div class="panel-head compact">
+            <div>
+              <p class="panel-kicker">Recent activity</p>
+              <h2 id="history-heading" class="panel-title-sm">Attempt history</h2>
+            </div>
+            <span class="meta-chip" id="historyMeta">0 / 5</span>
+          </div>
+          <div id="historyList" class="history-list" aria-live="polite">
+            <div class="history-empty">No authentication attempts yet.</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span class="footer-brand">CadenceLock <span class="footer-lite">Lite</span></span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span class="footer-note">Local-only biometric demo. No data leaves this browser.</span>
+      </div>
+      <div class="footer-right">
+        <span id="storageStatus" class="meta-chip subtle">Storage: checking...</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
