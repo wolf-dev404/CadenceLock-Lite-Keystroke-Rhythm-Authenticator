@@ -3,10 +3,7 @@
  * Connects timing, enrollment, scoring, and storage to the premium dashboard UI.
  * Preserves Phase 1/2 logic; adds visualization and polished interactions.
  */
-import { createTimingTracker } from './timing.js';
-import { createEnrollmentManager } from './enrollment.js';
-import { scoreRhythm } from './authentication.js';
-import { loadProfile, clearProfile, getStorageKey, loadHistory, saveHistoryEntry, clearHistory } from './storage.js';
+const CadenceLockApi = window.CadenceLock;
 
 const ACCEPTANCE_THRESHOLD = 70;
 const DEFAULT_TOLERANCE_PERCENT = 30;
@@ -64,9 +61,9 @@ function isTypingContext(target) {
 
 function init() {
   // Core state/wiring
-  const enrollTracker = createTimingTracker($('enrollTypingInput'));
-  const authTracker = createTimingTracker($('authTypingInput'));
-  const enrollment = createEnrollmentManager();
+  const enrollTracker = CadenceLockApi.createTimingTracker($('enrollTypingInput'));
+  const authTracker = CadenceLockApi.createTimingTracker($('authTypingInput'));
+  const enrollment = CadenceLockApi.createEnrollmentManager();
   let lastAuthComparison = null;
   let currentMode = 'enroll';
 
@@ -151,7 +148,7 @@ function init() {
   const historyMeta = $('historyMeta');
 
   function getProfile() {
-    const loaded = loadProfile();
+    const loaded = CadenceLockApi.loadProfile();
     return loaded.ok ? loaded.profile : null;
   }
 
@@ -309,7 +306,7 @@ function init() {
     // Build items. If both exist, compute provisional per-interval scores using real scoring function.
     let items = [];
     if (hasExpected && hasActual) {
-      const report = scoreRhythm(actual, expected, { tolerance: getToleranceRatio() });
+      const report = CadenceLockApi.scoreRhythm(actual, expected, { tolerance: getToleranceRatio() });
       items = report.details.map((d) => ({
         expected: d.expected,
         actual: d.actual,
@@ -370,7 +367,7 @@ function init() {
     if (profile) {
       profileBadgeDot.className = 'status-indicator ok';
       profileBadgeText.textContent = 'Enrolled';
-      profileMeta.textContent = `Stored: ${getStorageKey()}`;
+      profileMeta.textContent = `Stored: ${CadenceLockApi.getStorageKey()}`;
       storageStatus.textContent = 'Storage: profile loaded';
       storageStatus.className = 'meta-chip subtle';
 
@@ -638,7 +635,7 @@ function init() {
   clearProfileBtn.addEventListener('click', () => {
     const ok = window.confirm('Delete the saved rhythm profile from this browser? This cannot be undone.');
     if (!ok) return;
-    const cleared = clearProfile();
+    const cleared = CadenceLockApi.clearProfile();
     if (cleared.ok) {
       enrollment.resetAll();
       enrollPassphraseInput.value = '';
@@ -670,7 +667,7 @@ function init() {
   }
 
   function renderHistory() {
-    const loaded = loadHistory();
+    const loaded = CadenceLockApi.loadHistory();
     const history = loaded.ok ? loaded.history : [];
     historyMeta.textContent = `${history.length} / 5`;
     if (history.length === 0) {
@@ -698,7 +695,7 @@ function init() {
   }
 
   function recordHistoryEntry(entry) {
-    saveHistoryEntry(entry);
+    CadenceLockApi.saveHistoryEntry(entry);
     renderHistory();
   }
 
@@ -838,7 +835,7 @@ function init() {
       return;
     }
 
-    const report = scoreRhythm(actualIntervals, expectedIntervals, { tolerance: getToleranceRatio() });
+    const report = CadenceLockApi.scoreRhythm(actualIntervals, expectedIntervals, { tolerance: getToleranceRatio() });
     const result = buildComparisonResult({
       profile,
       typed,
@@ -916,7 +913,7 @@ function init() {
     if (lastAuthComparison && lastAuthComparison.passphraseMatch && Array.isArray(lastAuthComparison.actualIntervals) && lastAuthComparison.actualIntervals.length > 0) {
       const profile = getProfile();
       if (profile && Array.isArray(profile.intervals)) {
-        const report = scoreRhythm(lastAuthComparison.actualIntervals, profile.intervals, { tolerance: getToleranceRatio() });
+        const report = CadenceLockApi.scoreRhythm(lastAuthComparison.actualIntervals, profile.intervals, { tolerance: getToleranceRatio() });
         const updated = buildComparisonResult({
           profile,
           typed: profile.passphrase,
@@ -932,7 +929,7 @@ function init() {
   clearHistoryBtn.addEventListener('click', () => {
     const ok = window.confirm('Clear authentication history from this browser?');
     if (!ok) return;
-    const cleared = clearHistory();
+    const cleared = CadenceLockApi.clearHistory();
     renderHistory();
     if (cleared.ok) {
       setMessage(authMessage, 'Authentication history cleared.', 'warn');

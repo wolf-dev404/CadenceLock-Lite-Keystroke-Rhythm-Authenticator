@@ -4,11 +4,12 @@
 Build a browser-only keystroke dynamics (typing rhythm) authenticator. The user enrolls by typing a passphrase multiple times; the app stores a rhythm profile (inter-key intervals) and later compares new typing against it with a deterministic similarity score. Hackathon scope: fast, working, explainable.
 
 ## Current phase
-**Phase 4: Cinematic Landing + Console Redesign** - implemented, browser verification pending.
+**Phase 5: Demo Assets + Browser Verification** - browser workflows verified; genuine demo assets pending.
+**Phase 4: Cinematic Landing + Console Redesign** - implemented and browser-verified.
 **Phase 3: Premium UI + Visualization** - completed.
 **Documentation update:** Professional README redesign and premium visual enhancement - completed.
 
-Phase 1, Phase 2, and Phase 3 logic remain intact and were reused.
+Phase 1, Phase 2, and Phase 3 logic remain intact and were reused; only runtime loading compatibility and an undefined-variable reset bug were fixed.
 
 Delivered in Phase 4:
 - Converted `index.html` into the primary cinematic landing page and moved the working app to `app.html`.
@@ -22,6 +23,14 @@ Delivered in Phase 4:
 - Added original SVG assets (`assets/images/hero-poster.svg`, `assets/graphics/cadence-signal.svg`, `assets/graphics/keystroke-strike.svg`) and organized media directories.
 - Kept all screenshots/GIFs as clearly marked placeholders; no fabricated captures or videos were added.
 - Updated README badge colors, architecture diagram, installation path, project structure, and module table for the new landing/app split.
+
+Delivered in Phase 5:
+- Diagnosed the critical `SET PASSPHRASE` regression with real browser console/network capture.
+- Fixed `ReferenceError: pendingChar is not defined` in `createTimingTracker().reset()` by removing the stale assignment; timing state now resets without aborting enrollment UI updates.
+- Fixed `file://` runtime failure where Chromium/Edge blocked `type="module"` scripts with CORS errors, which prevented `js/app.js` from loading and registering listeners.
+- Converted local logic files to ordered classic scripts publishing a shared `window.CadenceLock` namespace; no frameworks, bundles, or external dependencies were added.
+- Kept `index.html` as the landing page and `app.html` as the working console; both now run directly from `file://` or a static server.
+- Verified enrollment, persistence, authentication, tolerance, history, reset/clear actions, CTA navigation, and zero runtime errors in a real headless browser over both `file://` and HTTP.
 
 Delivered in Phase 3:
 - Replaced the Phase 1 test harness with a two-mode UI: **Enrollment** and **Authentication**.
@@ -69,7 +78,7 @@ CadenceLock (Lite) — Keystroke Rhythm Authenticator/
 ## Tech stack
 - HTML5
 - CSS3
-- Vanilla JavaScript (ES6 modules)
+- Vanilla JavaScript (ES6+, ordered classic scripts with a `window.CadenceLock` namespace)
 - Native SVG and Canvas API
 - Browser `localStorage`
 - `performance.now()` for timing
@@ -187,7 +196,22 @@ Responsibilities:
 ]
 ```
 
-## Tests performed (Phase 1 + Phase 2 + Phase 3 + Phase 4)
+## Tests performed (Phase 1 + Phase 2 + Phase 3 + Phase 4 + Phase 5)
+
+### Phase 5 real browser verification - performed
+- Used headless Edge with Chrome DevTools Protocol; captured console, network, exception, and dialog events.
+- Reproduced the original failure exactly: over `file://`, `js/app.js` was blocked by CORS because it was an ES module; over HTTP, `createTimingTracker().reset()` threw `ReferenceError: pendingChar is not defined` during init and on `SET PASSPHRASE`, aborting the UI update.
+- After the fixes, ran 44 workflow checks over HTTP and 44 over `file://`; all 88 passed with zero runtime/console/network error events.
+- Real pointer clicks and real keyboard events were used: hero CTA navigation, passphrase entry, 3 enrollment attempts, similar-rhythm authentication, wrong-passphrase authentication, wrong-rhythm authentication, slider change, reset input, clear history, and clear profile.
+- Verified profile saved after 3 attempts with `sampleCount: 3` and intervals matching `passphrase.length - 1`.
+- Verified profile and auth gate persist after reload; saved profile switches the app to Authentication mode.
+- Verified similar rhythm unlocks at 30% tolerance (89.49% similarity in the captured run) and is written to history.
+- Verified wrong passphrase is immediately denied with `fbPassphrase = No` and `fbSimilarity = N/A`; rhythm scoring is not used.
+- Verified correct passphrase with a much slower rhythm is denied with passphrase marked `Yes` and similarity `0.00%`.
+- Verified tolerance slider updates displays from 30% to 60% and recalculates the last passphrase-matched comparison.
+- Verified destructive confirmations fired and completed: clear history left `0 / 5`, clear profile removed LocalStorage data and disabled enrollment typing.
+- Verified landing page Canvas element is sized, hero CTA click reaches the target element, and navigation lands on `app.html` with the app initialized.
+- Verified `SET PASSPHRASE` click reaches the target element and updates `targetPassphraseDisplay`, enables `enrollTypingInput`, and enables `recordAttemptBtn`.
 
 ### Phase 4 UI redesign checks - performed
 - Audited original app markup from git history before replacing `index.html`.
@@ -199,7 +223,7 @@ Responsibilities:
 - Checked source for React/Vue/Angular/Svelte/Three.js/GSAP/jQuery/Bootstrap/Tailwind/Framer/npm/CDN dependency references; none found.
 - Checked landing/app/CSS/JS source for purple, pink, and green palette references; none found.
 - `git diff --check` passed with only expected LF-to-CRLF normalization warnings.
-- Browser interaction, responsive rendering, reduced-motion behavior, and Canvas/SVG animation were not executed in this CLI environment.
+- Browser interaction, responsive rendering, reduced-motion behavior, and Canvas/SVG animation were not executed in this CLI environment; workflow interaction was later verified in Phase 5, while visual motion, responsive rendering, and reduced-motion remain unverified.
 
 ### README redesign checks - performed
 - Inspected `context.md`, `index.html`, `css/style.css`, `js/app.js`, `js/timing.js`, `js/enrollment.js`, `js/authentication.js`, and `js/storage.js` before writing README.
@@ -214,30 +238,30 @@ Responsibilities:
 
 ### Automated/node sanity checks (logic) - performed
 - `node --check` passed for `js/timing.js`, `js/storage.js`, `js/authentication.js`, `js/enrollment.js`, `js/app.js`.
-- ES module import check passed for timing/storage/authentication/enrollment in Node.
-- `app.js` import in Node fails only because `document` is not defined (expected for browser-only UI module).
+- Logic is now exposed through the browser `window.CadenceLock` namespace; browser verification confirmed all required helpers are available before `app.js` initializes.
+- `app.js` is browser-only (`document`) and is not expected to run in Node.
 - Scoring sanity: identical arrays => 100; length mismatch handled (`lengthMatch false`); empty/invalid inputs safe; zero-expected interval cases handled.
 - Enrollment sanity: 3 valid attempts accepted; mismatched passphrase rejected; profile built with averaged intervals (`[105,115,115,125]` for test case).
 - Phase 2 flow sanity (logic-level via module calls): 3-attempt enrollment builds profile; "same rhythm" scores high (~99% @30% tolerance), "very different rhythm" scores low (~0% @30% tolerance) against 70% threshold.
 
-### Manual/UI test checklist - NOT executed in this CLI environment (run in browser)
-1. Successful enrollment with 3 matching attempts -> profile saved, confirmation shown.
-2. Incorrect passphrase during enrollment -> clear error, attempt not counted.
-3. Incomplete/invalid timing attempt -> rejected, no corruption.
-4. Successful authentication with similar rhythm -> UNLOCKED.
-5. Correct passphrase with significantly different timing -> ACCESS DENIED.
-6. Incorrect authentication passphrase -> immediate ACCESS DENIED.
-7. Missing LocalStorage profile -> auth disabled + message.
-8. Change tolerance slider -> displayed value updates; score recalculates for last matched comparison.
-9. Reset/switch modes -> inputs/timing cleared; no mixed state.
-10. Existing profile remains intact if new enrollment fails/restarted before completion.
-11. History records last 5 attempts and persists/clears correctly.
+### Manual/UI test checklist - executed in browser (Phase 5)
+1. Successful enrollment with 3 matching attempts -> profile saved, confirmation shown. **PASS**
+2. Incorrect passphrase during enrollment -> clear error, attempt not counted. **Not re-run in Phase 5 browser pass** (logic-level validation previously passed).
+3. Incomplete/invalid timing attempt -> rejected, no corruption. **Not re-run in Phase 5 browser pass** (logic-level validation previously passed).
+4. Successful authentication with similar rhythm -> UNLOCKED. **PASS**
+5. Correct passphrase with significantly different timing -> ACCESS DENIED. **PASS**
+6. Incorrect authentication passphrase -> immediate ACCESS DENIED. **PASS**
+7. Missing LocalStorage profile -> auth disabled + message. **PASS**
+8. Change tolerance slider -> displayed value updates; score recalculates for last matched comparison. **PASS**
+9. Reset input / switch modes -> inputs/timing cleared; no mixed state. **PASS** for reset input and tab switching; Enter-key submission not exercised in the final CDP pass.
+10. Existing profile remains intact if new enrollment fails/restarted before completion. **Not re-run in Phase 5 browser pass** (logic-level validation previously passed).
+11. History records attempts and persists/clears correctly. **PASS** for 3 recorded attempts and clear-history confirmation; 5-entry trim not exercised in the final CDP pass.
 
-*Note:* Browser interaction (real key events, LocalStorage, focus, Enter key) was not executed here; logic/syntax checks passed.
+*Note:* Real pointer clicks and real keyboard events were executed through CDP over both `file://` and HTTP. Visual motion, responsive/mobile layout, reduced-motion behavior, and Enter-key submission were not covered by the final automated browser pass.
 
 ## Known limitations / issues
-- No automated browser/E2E tests; manual browser sanity check still required.
-- Phase 4 landing/app redesign is syntax- and reference-verified only; Canvas motion, pointer effects, reveals, responsive rendering, and reduced-motion behavior still need a live browser check.
+- No committed automated browser/E2E test suite; Phase 5 verification used temporary CDP scripts outside the repository.
+- Workflow interaction is browser-verified over `file://` and HTTP; Canvas motion, pointer light, scroll reveals, responsive/mobile layout, and reduced-motion behavior still need a live visual browser check.
 - Multi-character insertion is intentionally blocked/reset (cannot reconstruct per-char timing honestly).
 - Tolerance recalculation on slider only applies to the last passphrase-matched comparison (mismatch attempts have no rhythm score).
 - Incomplete timing on a passphrase-matched auth attempt is denied but not added to history (treated as invalid capture, not a scored auth attempt).
@@ -269,21 +293,20 @@ Responsibilities:
 - Server-side verification and encrypted/database-backed profile storage (documented as future scope, not implemented).
 - More robust stats (mean/stddev visual), advanced anomaly detection, and deeper accessibility audit.
 
-## Next development phase (Phase 5 suggestion)
+## Next development phase (remaining Phase 5 work)
 **Phase 5: Demo Assets + Browser Verification**
 1. Capture the six README image assets listed above from the running `app.html` console.
 2. Record any genuine GIF assets listed above; leave GIF placeholders untouched until real recordings exist.
 3. Replace placeholders in `README.md` and add a real demo URL if deployed.
-4. Run the full manual browser checklist against both `index.html` and `app.html`, then update `context.md` with actual browser results.
-5. Verify Canvas motion, pointer light, scroll reveals, reduced-motion, mobile overflow, console errors, and CTA navigation in a live browser.
-6. Optional: add a passphrase visibility toggle and confirm passphrase hint behavior for demos.
-7. Keep timing/enrollment/auth/storage logic unchanged unless a real bug is found.
+4. Verify Canvas motion, pointer light, scroll reveals, reduced-motion, mobile overflow, and Enter-key submission in a live visual browser.
+5. Optional: add a passphrase visibility toggle and confirm passphrase hint behavior for demos.
+6. Keep timing/enrollment/auth/storage logic unchanged unless a real bug is found.
 
 ## Instructions for the next AI coding session
 - Read this `context.md` first.
 - Do not rebuild from scratch; reuse `timing.js`, `enrollment.js`, `authentication.js`, `storage.js`.
 - Preserve the no-framework, no-backend constraint.
-- Keep `index.html` as the landing page and `app.html` as the working console; both use native ES modules and should run from a local browser or static server.
+- Keep `index.html` as the landing page and `app.html` as the working console; both use ordered classic scripts with a `window.CadenceLock` namespace and should run from `file://` or a static server.
 - The comparison result object in `js/app.js` (`buildComparisonResult` / `lastAuthComparison`) is the visualization source of truth.
 - Do not add key listeners in `js/landing.js` or `js/app-shell.js`; timing capture must remain isolated to `js/timing.js` on the two app inputs.
 - README is now product-facing; do not add fake screenshots or claim deployment/testing that has not happened.

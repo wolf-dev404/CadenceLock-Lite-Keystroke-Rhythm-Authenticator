@@ -1,4 +1,4 @@
-﻿/**
+/**
  * enrollment.js - reusable enrollment logic for CadenceLock.
  *
  * Workflow:
@@ -7,8 +7,6 @@
  * - Compute average interval per position
  * - Produce a rhythm profile object ready for storage
  */
-
-import { saveProfile, loadProfile, clearProfile } from './storage.js';
 
 const REQUIRED_ATTEMPTS = 3;
 
@@ -23,7 +21,7 @@ function cleanIntervals(intervals) {
   return intervals.map((n) => Number(n));
 }
 
-export function createEnrollmentManager() {
+function createEnrollmentManager() {
   let targetPassphrase = '';
   let attempts = []; // array of interval arrays
 
@@ -198,3 +196,6 @@ export function createEnrollmentManager() {
     resetAll,
   };
 }
+
+window.CadenceLock = window.CadenceLock || {};
+window.CadenceLock.createEnrollmentManager = createEnrollmentManager;

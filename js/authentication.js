@@ -1,4 +1,4 @@
-﻿/**
+/**
  * authentication.js - deterministic rhythm similarity scoring.
  *
  * Formula (per interval):
@@ -21,7 +21,7 @@ function clamp01(n) {
 /**
  * Score a single interval against the expected interval.
  */
-export function scoreInterval(actual, expected, tolerance = DEFAULT_TOLERANCE) {
+function scoreInterval(actual, expected, tolerance = DEFAULT_TOLERANCE) {
   if (!isFiniteNumber(actual) || !isFiniteNumber(expected) || !isFiniteNumber(tolerance)) {
     return { score: 0, valid: false, reason: 'invalid-number' };
   }
@@ -51,7 +51,7 @@ export function scoreInterval(actual, expected, tolerance = DEFAULT_TOLERANCE) {
  * @param {number} options.tolerance - relative tolerance (e.g. 0.35 = 35%)
  * @returns {object} report
  */
-export function scoreRhythm(actualIntervals, expectedIntervals, options = {}) {
+function scoreRhythm(actualIntervals, expectedIntervals, options = {}) {
   const tolerance = isFiniteNumber(options.tolerance) ? options.tolerance : DEFAULT_TOLERANCE;
 
   const actualIsArray = Array.isArray(actualIntervals);
@@ -141,6 +141,11 @@ export function scoreRhythm(actualIntervals, expectedIntervals, options = {}) {
   };
 }
 
-export function getDefaultTolerance() {
+function getDefaultTolerance() {
   return DEFAULT_TOLERANCE;
 }
+
+window.CadenceLock = window.CadenceLock || {};
+window.CadenceLock.scoreInterval = scoreInterval;
+window.CadenceLock.scoreRhythm = scoreRhythm;
+window.CadenceLock.getDefaultTolerance = getDefaultTolerance;

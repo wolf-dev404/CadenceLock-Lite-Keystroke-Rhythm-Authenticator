@@ -1,4 +1,4 @@
-﻿/**
+/**
  * timing.js - keystroke timing capture for CadenceLock.
  * Uses performance.now() for high-resolution timestamps.
  * Captures printable single-character keydown events and keeps
@@ -7,14 +7,13 @@
 
 const IS_PRINTABLE_KEY = (key) => typeof key === 'string' && key.length === 1;
 
-export function createTimingTracker(inputEl) {
+function createTimingTracker(inputEl) {
   let timestamps = []; // performance.now() per character currently in the input
   let lastValue = inputEl ? inputEl.value : '';
 
   function reset() {
     timestamps = [];
     pendingTimestamp = null;
-    pendingChar = null;
     if (inputEl) inputEl.value = '';
     lastValue = inputEl ? '' : '';
   }
@@ -190,3 +189,6 @@ export function createTimingTracker(inputEl) {
     setLastValueFromInput,
   };
 }
+
+window.CadenceLock = window.CadenceLock || {};
+window.CadenceLock.createTimingTracker = createTimingTracker;

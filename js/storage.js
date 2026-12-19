@@ -1,4 +1,4 @@
-﻿/**
+/**
  * storage.js - LocalStorage persistence for CadenceLock profile and auth history.
  */
 
@@ -24,7 +24,7 @@ function isValidProfileShape(profile) {
   return true;
 }
 
-export function saveProfile(profile) {
+function saveProfile(profile) {
   if (!isValidProfileShape(profile)) {
     return { ok: false, error: 'Invalid profile shape; nothing saved.' };
   }
@@ -36,7 +36,7 @@ export function saveProfile(profile) {
   }
 }
 
-export function loadProfile() {
+function loadProfile() {
   let raw;
   try {
     raw = localStorage.getItem(STORAGE_KEY);
@@ -56,7 +56,7 @@ export function loadProfile() {
   }
 }
 
-export function clearProfile() {
+function clearProfile() {
   try {
     localStorage.removeItem(STORAGE_KEY);
     return { ok: true };
@@ -65,7 +65,7 @@ export function clearProfile() {
   }
 }
 
-export function getStorageKey() {
+function getStorageKey() {
   return STORAGE_KEY;
 }
 
@@ -76,7 +76,7 @@ function isValidHistoryEntry(entry) {
     && typeof entry.success === 'boolean';
 }
 
-export function loadHistory() {
+function loadHistory() {
   try {
     const raw = localStorage.getItem(HISTORY_KEY);
     if (raw === null) return { ok: true, history: [] };
@@ -89,7 +89,7 @@ export function loadHistory() {
   }
 }
 
-export function saveHistoryEntry(entry) {
+function saveHistoryEntry(entry) {
   if (!isValidHistoryEntry(entry)) {
     return { ok: false, error: 'Invalid history entry.' };
   }
@@ -103,7 +103,7 @@ export function saveHistoryEntry(entry) {
   }
 }
 
-export function clearHistory() {
+function clearHistory() {
   try {
     localStorage.removeItem(HISTORY_KEY);
     return { ok: true };
@@ -112,6 +112,16 @@ export function clearHistory() {
   }
 }
 
-export function getHistoryKey() {
+function getHistoryKey() {
   return HISTORY_KEY;
 }
+
+window.CadenceLock = window.CadenceLock || {};
+window.CadenceLock.saveProfile = saveProfile;
+window.CadenceLock.loadProfile = loadProfile;
+window.CadenceLock.clearProfile = clearProfile;
+window.CadenceLock.getStorageKey = getStorageKey;
+window.CadenceLock.loadHistory = loadHistory;
+window.CadenceLock.saveHistoryEntry = saveHistoryEntry;
+window.CadenceLock.clearHistory = clearHistory;
+window.CadenceLock.getHistoryKey = getHistoryKey;
