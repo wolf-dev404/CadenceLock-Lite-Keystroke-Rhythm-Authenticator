@@ -4,10 +4,10 @@
 Build a browser-only keystroke dynamics (typing rhythm) authenticator. The user enrolls by typing a passphrase multiple times; the app stores a rhythm profile (inter-key intervals) and later compares new typing against it with a deterministic similarity score. Hackathon scope: fast, working, explainable.
 
 ## Current phase
-**Phase 5: Demo Assets + Browser Verification** - browser workflows verified; genuine demo assets pending.
+**Phase 5: Demo Assets + Browser Verification** - browser workflows verified; README visual assets captured/generated and wired.
 **Phase 4: Cinematic Landing + Console Redesign** - implemented and browser-verified.
 **Phase 3: Premium UI + Visualization** - completed.
-**Documentation update:** Professional README redesign and premium visual enhancement - completed.
+**Documentation update:** Professional README redesign, premium visual enhancement, and real-asset gallery replacement - completed.
 
 Phase 1, Phase 2, and Phase 3 logic remain intact and were reused; only runtime loading compatibility and an undefined-variable reset bug were fixed.
 
@@ -267,25 +267,29 @@ Responsibilities:
 - Incomplete timing on a passphrase-matched auth attempt is denied but not added to history (treated as invalid capture, not a scored auth attempt).
 - Enrollment "save failed after 3 attempts" path resets in-memory attempts and asks user to retry (safe; does not overwrite existing saved profile).
 - `app.js` is browser-only (`document`).
-- README visual gallery images and animation slots are placeholders only; no screenshots, hero images, or GIF files are present yet.
-- No animated GIFs are embedded because no real screen recordings are available; GitHub-compatible badges/text mark every GIF path as pending.
+- README now uses real local assets: 3 generated artwork images, 5 real app screenshots, and 1 generated signal-loop GIF.
+- No real screen-recording GIFs are embedded (the included GIF is an original generated signal animation, labeled as such). Real interaction recordings are still pending.
 - Mermaid diagrams were source-checked only in this CLI; GitHub live Mermaid rendering was not executed here.
 - No confirmed deployment URL is documented; README uses a demo link placeholder.
 - Contributor names are not confirmed in repository context; README uses a placeholder.
 
-## Documentation / assets still pending
-- Capture and add `assets/readme/hero.png`.
-- Capture and add `assets/readme/dashboard.png`.
-- Capture and add `assets/readme/enrollment.png`.
-- Capture and add `assets/readme/unlocked.png`.
-- Capture and add `assets/readme/access-denied.png`.
-- Capture and add `assets/readme/cadence-comparison.png`.
-- Record and add `assets/readme/hero.gif` only if a real branded loop improves the first screen.
-- Record and add `assets/readme/dashboard.gif` from real app interaction.
-- Record and add `assets/readme/enrollment.gif` from a real three-attempt enrollment.
-- Record and add `assets/readme/authentication.gif` from real successful and unsuccessful unlock attempts.
-- Replace README demo link placeholder with the real deployment URL if/when deployed.
+## Documentation / assets status
+Completed (real/generated, local files):
+- `assets/readme/hero.png` — original AI-style generated artwork (Pillow), CadenceLock visual identity.
+- `assets/readme/biometric-science.png` — original generated keystroke-dynamics artwork.
+- `assets/readme/architecture-visual.png` — original generated local-verification pipeline artwork.
+- `assets/readme/biometric-loop.gif` — original generated animated signal loop (not a screen recording).
+- `assets/readme/dashboard.png` — real screenshot of the running app (enrollment dashboard, clean state).
+- `assets/readme/enrollment.png` — real screenshot of enrollment in progress (passphrase set, attempts captured).
+- `assets/readme/unlocked.png` — real screenshot of successful UNLOCKED authentication.
+- `assets/readme/access-denied.png` — real screenshot of ACCESS DENIED (correct passphrase, mismatched rhythm).
+- `assets/readme/cadence-comparison.png` — real screenshot of expected vs actual cadence comparison.
+
+Still pending:
+- Record real screen-capture GIFs from actual app interaction (optional): `dashboard.gif`, `enrollment.gif`, `authentication.gif`.
+- Replace README demo link placeholder with a real deployment URL if/when deployed.
 - Add confirmed contributor names/credits if available.
+- Live visual/manual browser check for Canvas motion, pointer light, scroll reveals, reduced-motion, mobile overflow, Enter-key submission.
 
 ## Features not yet implemented (future)
 - Optional threshold control UI (currently fixed at 70% by design).
@@ -293,14 +297,19 @@ Responsibilities:
 - Server-side verification and encrypted/database-backed profile storage (documented as future scope, not implemented).
 - More robust stats (mean/stddev visual), advanced anomaly detection, and deeper accessibility audit.
 
+## Hackathon README compliance (final check)
+- **Requirement 1 — Screenshots/screen recording in README:** **COMPLETE (screenshots).** Real browser screenshots captured from the running `app.html` via Playwright + Edge and embedded in README: `assets/readme/dashboard.png`, `enrollment.png`, `unlocked.png`, `access-denied.png`, `cadence-comparison.png`. Also embedded: original generated artwork (`hero.png`, `biometric-science.png`, `architecture-visual.png`) and original animated signal loop (`biometric-loop.gif`, labeled not a screen recording). No fake UI mockups used as functionality evidence.
+- **Requirement 2 — Question 01 answered with actual code refs:** **COMPLETE.** README section `## HACKATHON SUBMISSION Q&A` / `Question 01` explains 5 letters + Backspace x2 + Shift+capital flow and references actual functions in `js/timing.js`: `IS_PRINTABLE_KEY`, `createTimingTracker()`, `handleKeyDown()`, `handleBeforeInput()`, `handleInput()`, `reset()`, `getTimestamps()`, `getIntervals()` (verified against current source).
+- **Requirement 3 — Question 02 answered with actual code refs + exact math:** **COMPLETE.** README `Question 02` cites `js/authentication.js` (`scoreInterval`, `scoreRhythm`, `DEFAULT_TOLERANCE`) and `js/app.js` (`ACCEPTANCE_THRESHOLD`, `DEFAULT_TOLERANCE_PERCENT`, `getTolerance()`, `updateToleranceUI()`, `buildComparisonResult()`, `updateDisplayedScoreForToleranceChange()`, tolerance slider `input` handler). Math verified: expected 200ms, actual 300ms, tolerance 30% => denominator 60ms, ratio 1.6667, clamped score **0%**; threshold remains fixed at 70%.
+- **Verification evidence:** README image refs resolve (13, 0 missing); no `CAPTURE PENDING`/pending badges; Q1/Q2 strings and code refs present; local HTTP smoke (Playwright+Edge) loaded landing+app, CTA worked, set-passphrase smoke passed, 0 page/console/request errors.
+
 ## Next development phase (remaining Phase 5 work)
-**Phase 5: Demo Assets + Browser Verification**
-1. Capture the six README image assets listed above from the running `app.html` console.
-2. Record any genuine GIF assets listed above; leave GIF placeholders untouched until real recordings exist.
-3. Replace placeholders in `README.md` and add a real demo URL if deployed.
-4. Verify Canvas motion, pointer light, scroll reveals, reduced-motion, mobile overflow, and Enter-key submission in a live visual browser.
-5. Optional: add a passphrase visibility toggle and confirm passphrase hint behavior for demos.
-6. Keep timing/enrollment/auth/storage logic unchanged unless a real bug is found.
+**Phase 5: Demo Assets + Browser Verification (remaining)**
+1. Record genuine screen-capture GIFs from real app interaction if desired (do not fake).
+2. Replace README demo link placeholder with a real deployment URL if/when deployed.
+3. Verify Canvas motion, pointer light, scroll reveals, reduced-motion, mobile overflow, and Enter-key submission in a live visual browser.
+4. Optional: add a passphrase visibility toggle and confirm passphrase hint behavior for demos.
+5. Keep timing/enrollment/auth/storage logic unchanged unless a real bug is found.
 
 ## Instructions for the next AI coding session
 - Read this `context.md` first.

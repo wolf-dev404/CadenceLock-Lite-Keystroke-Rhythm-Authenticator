@@ -18,26 +18,12 @@
 <br>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PRODUCT%20SIGNAL-biometric%20rhythm-2f7cff?style=for-the-badge" alt="Product signal: biometric rhythm">
+  <img src="./assets/readme/hero.png" alt="CadenceLock hero artwork showing a futuristic biometric keyboard with glowing keystroke rhythm signals, timing labels, and a dark cybersecurity aesthetic" width="100%">
 </p>
 
-<table>
-  <tr>
-    <td align="center">
-      <strong>CADENCELOCK / BIOMETRIC RHYTHM CONSOLE</strong><br><br>
-      <img src="https://img.shields.io/badge/engine-armed-2f7cff?style=for-the-badge" alt="Engine armed">
-      <img src="https://img.shields.io/badge/profile-local-2f7cff?style=for-the-badge" alt="Profile stored locally">
-      <img src="https://img.shields.io/badge/gate-70%25-ffe500?style=for-the-badge" alt="Seventy percent gate">
-      <br><br>
-      <code>ENROLL&nbsp;&nbsp;[■■■■■■■■■■■■■■■■■■■■] 3/3</code><br>
-      <code>CAPTURE [■■■■■■■■■■■■□□□□□□□□] live intervals</code><br>
-      <code>VERIFY&nbsp;&nbsp;[■■■■■■■■■■■■■■■□□□□] 70% gate</code><br><br>
-      <sub>Documentation graphic — not a captured screenshot.</sub>
-    </td>
-  </tr>
-</table>
-
-<sub>**Hero image placeholder** — `assets/readme/hero.png` is not included yet. Replace this documentation graphic with a branded product banner before publication.</sub>
+<p align="center">
+  <sub><strong>CadenceLock signal capture concept</strong> — original repository artwork depicting keystroke rhythm, inter-key latency, and biometric verification identity.</sub>
+</p>
 
 <br>
 
@@ -198,6 +184,14 @@ CadenceLock measures those tiny pauses and turns them into a rhythm profile. Whe
 
 **Inter-key latency** is the time difference between two consecutive character keydown events. CadenceLock measures it with the browser's high-resolution `performance.now()` API.
 
+<p align="center">
+  <img src="./assets/readme/biometric-science.png" alt="Biometric science artwork showing keyboard keys connected to a rhythm signature graph with expected and actual inter-key latency signals" width="100%">
+</p>
+
+<p align="center">
+  <sub><strong>Keystroke dynamics, visualized</strong> — original artwork illustrating how identical characters can produce distinct timing signatures.</sub>
+</p>
+
 > The table below is an **illustrative example only** — these are not actual measured results from this repository.
 
 | Key transition | Expected gap | New attempt |
@@ -255,6 +249,14 @@ The **tolerance slider** controls how much timing deviation is allowed for each 
 </p>
 
 ## SYSTEM ARCHITECTURE
+
+<p align="center">
+  <img src="./assets/readme/architecture-visual.png" alt="Architecture visual showing three stages: capture keystroke timing, build a local rhythm profile, and verify access with a 70 percent threshold" width="100%">
+</p>
+
+<p align="center">
+  <sub><strong>Local verification pipeline</strong> — capture, profile, and verify. No backend, no cloud, no external services.</sub>
+</p>
 
 ```mermaid
 flowchart TD
@@ -345,28 +347,59 @@ No backend, database, framework, or external library is used.
 
 ## VISUAL GALLERY & DEMO
 
-> **Screenshot status:** The image paths below are reserved for documentation. The `assets/readme/` folder exists, but the screenshot files are not included yet. Capture the named screenshots from the running app and replace the placeholders.
+### Real application screenshots
 
-| View | Placeholder | Planned capture |
-|---|---|---|
-| Dashboard | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Dashboard screenshot pending"> | `assets/readme/dashboard.png` — capture the main Enrollment dashboard. |
-| Enrollment | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Enrollment screenshot pending"> | `assets/readme/enrollment.png` — capture passphrase setup and 3-step progress. |
-| Unlocked | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Unlocked screenshot pending"> | `assets/readme/unlocked.png` — capture a successful UNLOCKED decision. |
-| Access denied | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Access denied screenshot pending"> | `assets/readme/access-denied.png` — capture an ACCESS DENIED decision. |
-| Cadence comparison | <img src="https://img.shields.io/badge/asset-pending-ff2f3a?style=flat-square" alt="Cadence comparison screenshot pending"> | `assets/readme/cadence-comparison.png` — capture expected vs actual interval bars after authentication. |
+Captured from the actual CadenceLock console running locally in a browser (Playwright + Edge, local `file://` run).
 
-> **Animation status:** GitHub does not support arbitrary CSS or JavaScript animation in README files. No animated GIF is embedded because no real screen recordings are available. The paths below are reserved for genuine app captures only.
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./assets/readme/dashboard.png" alt="Real CadenceLock dashboard screenshot showing the enrollment console before a profile is created" width="100%">
+      <br>
+      <sub><strong>Dashboard</strong> — Enrollment console in its clean, ready state.</sub>
+    </td>
+    <td width="50%">
+      <img src="./assets/readme/enrollment.png" alt="Real CadenceLock enrollment screenshot showing passphrase setup and attempt progress during enrollment" width="100%">
+      <br>
+      <sub><strong>Enrollment</strong> — Passphrase set and rhythm samples being captured.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="./assets/readme/unlocked.png" alt="Real CadenceLock screenshot showing a successful UNLOCKED authentication decision" width="100%">
+      <br>
+      <sub><strong>Unlocked</strong> — Correct passphrase plus matching cadence passes the 70% gate.</sub>
+    </td>
+    <td width="50%">
+      <img src="./assets/readme/access-denied.png" alt="Real CadenceLock screenshot showing an ACCESS DENIED authentication decision for mismatched rhythm" width="100%">
+      <br>
+      <sub><strong>Access denied</strong> — Same passphrase, wrong rhythm: access rejected.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <img src="./assets/readme/cadence-comparison.png" alt="Real CadenceLock screenshot showing expected versus actual cadence interval comparison bars and per-interval scores" width="100%">
+      <br>
+      <sub><strong>Cadence comparison</strong> — Expected vs. actual intervals with per-interval scores from a real authentication run.</sub>
+    </td>
+  </tr>
+</table>
 
-| Animation | Status | Planned recording |
-|---|---|---|
-| Hero animation | <img src="https://img.shields.io/badge/recording-needed-ffe500?style=flat-square" alt="Hero GIF needed"> | `assets/readme/hero.gif` — record a short branded dashboard loop only if it improves the first screen. |
-| Dashboard loop | <img src="https://img.shields.io/badge/recording-needed-ffe500?style=flat-square" alt="Dashboard GIF needed"> | `assets/readme/dashboard.gif` — record the dashboard interaction from the running app. |
-| Enrollment demo | <img src="https://img.shields.io/badge/recording-needed-ffe500?style=flat-square" alt="Enrollment GIF needed"> | `assets/readme/enrollment.gif` — record passphrase setup and three valid attempts. |
-| Authentication demo | <img src="https://img.shields.io/badge/recording-needed-ffe500?style=flat-square" alt="Authentication GIF needed"> | `assets/readme/authentication.gif` — record one successful and one unsuccessful authentication attempt. |
+### Biometric signal loop
 
-**Hero image still needed:** `assets/readme/hero.png`
+<p align="center">
+  <img src="./assets/readme/biometric-loop.gif" alt="Animated biometric signal loop showing moving rhythm waves, timing nodes, and key pulses in CadenceLock colors" width="100%">
+</p>
 
-**Demo link placeholder:** `https://<your-deployment-url>` — replace once a deployment URL is confirmed.
+<p align="center">
+  <sub><strong>Signal loop</strong> — original generated animation representing live inter-key rhythm capture (not a screen recording).</sub>
+</p>
+
+### Real screen recordings
+
+No real screen-recording GIFs are included in this repository yet. The static screenshots above are actual captured app states; any future GIFs should be recorded from real interactions only.
+
+**Demo link:** `https://<your-deployment-url>` — add a confirmed deployment URL when available.
 
 ---
 
@@ -405,6 +438,102 @@ The interface uses native HTML, CSS, SVG, Canvas, and Vanilla JavaScript only. N
   <img src="https://img.shields.io/badge/10%20SECURITY%20REALITY-prototype%20scope-ff2f3a?style=for-the-badge" alt="Security reality">
 </p>
 
+## HACKATHON SUBMISSION Q&A
+
+### Question 01
+
+> "If I type 5 letters, hit Backspace twice, and then hold Shift for a capital letter, how does your keydown handler keep the timestamps synced with the actual text? Show me where you handle that in your code."
+
+**Where:** `js/timing.js` — `createTimingTracker()` (factory) with `handleKeyDown()`, `handleBeforeInput()`, `handleInput()`, `reset()`, and `getIntervals()`.
+
+**Actual mechanism (verified against current source):**
+
+1. **5 printable letters typed**
+   - `handleKeyDown(event)` (`js/timing.js`, `createTimingTracker`): ignores `ctrl/alt/meta`, ignores `event.repeat` (held-key repeats), and ignores non-printable keys via `IS_PRINTABLE_KEY(key)` (`key.length === 1`).
+   - For each printable key, it stores a *pending* high-resolution timestamp: `pendingTimestamp = performance.now();` (it does not push into the timestamp array yet).
+   - On the matching `input` event, `handleInput()` computes a common-prefix/common-suffix diff between `oldValue` and `newValue`. For a normal single-character insert (`insertedCount === 1`), it commits the pending timestamp at the insertion index: `timestamps.splice(prefix, 0, ts)`. After 5 letters, `timestamps.length === 5` and matches the 5 characters in the input.
+
+2. **Backspace twice**
+   - `Backspace` keydown is not printable (`"Backspace".length !== 1`), so `handleKeyDown()` returns without recording a timestamp.
+   - When the browser removes characters, `handleInput()` diffs the old/new values, finds `removedCount > 0`, and removes the corresponding timestamp entries: `timestamps.splice(prefix, removedCount)`.
+   - This happens twice (once per backspace), so the two removed characters' timestamps are removed and no stale timestamps remain. The timestamp array stays lockstep with the actual input text.
+
+3. **Hold Shift for a capital letter**
+   - `Shift` keydown is ignored by `IS_PRINTABLE_KEY()` because `"Shift".length !== 1`; no timestamp is recorded for Shift itself.
+   - `event.repeat` is ignored for held keys, so holding Shift does not create repeated timestamp entries.
+   - The capital letter key (e.g. `"A"`) is a single printable character (`key.length === 1`) and is not blocked by the modifier check (the code only blocks Ctrl/Alt/Meta). `handleKeyDown()` records `pendingTimestamp = performance.now()` for that capital letter.
+   - `handleInput()` then inserts that one timestamp at the correct diff position, keeping timestamps aligned with the final text.
+
+4. **Sync/defense guards (same module)**
+   - `handleBeforeInput()` blocks paste/drop/replacement/yank and multi-char `insertText` insertions (`preventDefault()` + clears pending timestamp) to keep timing honest.
+   - `handleInput()` resets timing if a multi-char insertion slips through, and enforces lockstep at the end (`timestamps` trimmed or cleared if its length does not match `newValue.length`).
+   - `reset()` clears `timestamps`, pending timestamp, and the input value.
+
+**Code references (actual):**
+- `js/timing.js` — `IS_PRINTABLE_KEY` (printable single-char check)
+- `js/timing.js` — `createTimingTracker(inputEl)` (state: `timestamps`, `pendingTimestamp`, `lastValue`)
+- `js/timing.js` — `handleKeyDown()` (ignores repeat/modifiers/non-printable; records `performance.now()`)
+- `js/timing.js` — `handleBeforeInput()` / `handlePaste()` / `handleDrop()` (blocks non-typed insertion)
+- `js/timing.js` — `handleInput()` (common-prefix/common-suffix diff; splice removed timestamps; insert pending timestamp; lockstep safety)
+- `js/timing.js` — `reset()`, `getTimestamps()`, `getIntervals()`
+
+---
+
+### Question 02
+
+> "Open your scoring function. If the saved gap between two keys is 200ms and I type it in 300ms, what exact score does your code give me, and what changes when I drag the tolerance slider?"
+
+**Where (actual implementation):**
+- Scoring formula: `js/authentication.js` — `scoreInterval(actual, expected, tolerance = DEFAULT_TOLERANCE)` and `scoreRhythm()`
+- Default tolerance constant: `js/authentication.js` — `DEFAULT_TOLERANCE = 0.35`
+- App threshold/tolerance wiring: `js/app.js` — `ACCEPTANCE_THRESHOLD = 70`, `DEFAULT_TOLERANCE_PERCENT = 30`, `getTolerance()`, `updateToleranceUI()`, `buildComparisonResult()`, `updateDisplayedScoreForToleranceChange()`
+- Slider event: `js/app.js` — `toleranceSlider.addEventListener('input', ...)`
+
+**Actual formula (from `scoreInterval`):**
+```text
+denominator = abs(expected * tolerance)
+ratio = abs(actual - expected) / denominator
+score = clamp01(1 - ratio) * 100
+```
+(Invalid numbers/tolerance return score 0; `expected === 0` is handled specially; result is clamped to 0–100.)
+
+**Step-by-step calculation (given values):**
+```text
+Expected interval = 200 ms
+Actual interval   = 300 ms
+Difference        = |300 - 200| = 100 ms
+```
+
+At the app's default tolerance (**30% = 0.30**, `DEFAULT_TOLERANCE_PERCENT = 30` in `app.js`):
+```text
+tolerance   = 0.30
+denominator = 200 * 0.30 = 60 ms
+ratio       = 100 / 60 = 1.6667
+raw score   = 1 - 1.6667 = -0.6667
+clamped     = max(0, -0.6667) = 0
+final score = 0 * 100 = 0%
+```
+
+**Exact score for 200ms expected / 300ms actual at 30% tolerance: `0%`.**
+
+**What changes when you drag the tolerance slider (`js/app.js`):**
+- `getTolerance()` reads the slider value (clamped 5–100%), and `getToleranceRatio()` converts it to a ratio (`percent / 100`).
+- `updateToleranceUI()` updates the displayed tolerance label/value and slider fill.
+- The slider `input` handler recalculates the last passphrase-matched comparison via `updateDisplayedScoreForToleranceChange()` (calls `buildComparisonResult()` with the new tolerance) so the displayed similarity/feedback update immediately.
+- For new unlock attempts, `buildComparisonResult()` passes `tolerance: getToleranceRatio()` into `scoreRhythm(actualIntervals, expectedIntervals, { tolerance })`.
+- The acceptance rule stays fixed: `ACCEPTANCE_THRESHOLD = 70` and `success = passphraseMatch && comparison.lengthMatch && !comparison.error && comparison.similarity >= ACCEPTANCE_THRESHOLD`.
+
+**Same example at other tolerances (same formula):**
+| Tolerance | Denominator (`200 * t`) | Ratio (`100 / denom`) | Exact score |
+|---:|---:|---:|---:|
+| 30% (default) | 60 ms | 1.6667 | 0% |
+| 50% | 100 ms | 1.0000 | 0% |
+| 60% | 120 ms | 0.8333 | 16.67% |
+| 100% | 200 ms | 0.5000 | 50% |
+
+So dragging tolerance higher gives this interval more allowed deviation (higher score), but unlock still requires overall similarity **>= 70%** and a correct passphrase.
+
+---
 ## LIMITATIONS & FUTURE SCOPE
 
 ### Current prototype reality
